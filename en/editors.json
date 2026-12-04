@@ -213,6 +213,42 @@
       },
       "Update_Download": {
         "label": "Download Updates"
+      },
+      "Update_Install-On-Restart": {
+        "label": "Install Update on Next Restart",
+        "help": "Move a downloaded update into the server's update folder so it installs on the next restart. When off, it waits in plugins/MyPet/updates until you install it from the card above."
+      },
+      "Update_Channel": {
+        "label": "Update Channel",
+        "help": "alpha also offers alpha builds. Alphas download automatically only on Discord-stamped copies; other copies are told where to get them.",
+        "devBuildHelp": "This server runs an alpha or beta build, which always updates to the newest build, release or alpha, whatever this says. The setting takes effect once the server runs a release: alpha keeps it on the next alphas, release stops at releases."
+      }
+    },
+    "updateCard": {
+      "title": "Updates",
+      "running": "You run {{version}}",
+      "release": "Release",
+      "alpha": "Alpha",
+      "upToDate": "MyPet is up to date.",
+      "lastChecked": "Last checked {{when}}",
+      "neverChecked": "Not checked yet",
+      "state": {
+        "NONE": "Up to date",
+        "AVAILABLE": "Available",
+        "DOWNLOADING": "Downloading…",
+        "DOWNLOADED": "Downloaded, waiting for install",
+        "INSTALL_PENDING": "Installs on next restart",
+        "FAILED": "Failed"
+      },
+      "install": "Install on next restart",
+      "checkNow": "Check now",
+      "checkIn": "Check again in {{seconds}}s",
+      "downloadPage": "Download page",
+      "alphaDiscord": "Grab alphas from the MyPet Discord (#alpha-builds).",
+      "result": {
+        "OK": "The update will be installed on the next server restart.",
+        "NOTHING_HELD": "There is no downloaded update to install.",
+        "FAILED": "Could not install the update. Check the server console."
       }
     }
   },
