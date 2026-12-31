@@ -66,6 +66,8 @@
     "permissionPlaceholder": "TestPermission",
     "skilltree": "Cây kỹ năng",
     "noSkilltree": "Không có cây kỹ năng",
+    "baseSkilltree": "Base Skilltree",
+    "baseSkilltreeHelp": "BaseSkilltree — like NoSkilltree, but a pet on another BaseSkilltree tree can also switch sideways to this one",
     "custom": "Tùy chỉnh",
     "customKey": "Khóa tùy chỉnh",
     "customKeyPlaceholder": "CustomName",
@@ -140,6 +142,9 @@
     "previewTitle": "Xem trước túi đồ",
     "requiresLevel": "Yêu cầu cấp {{level}}",
     "clickToApply": "Nhấp để áp dụng",
+    "switchHint": "Right-click to switch to another skilltree",
+    "switchCost": "Costs the configured SwitchFee",
+    "canSwitchTo": "Can switch to",
     "noneAvailable": "<red>Không có</red> cây kỹ năng nào khả dụng cho <aqua>{{species}}</aqua>.",
     "eligibleCount": "{{count}} đủ điều kiện"
   },
