@@ -66,6 +66,8 @@
     "permissionPlaceholder": "TestPermission",
     "skilltree": "Skilltree",
     "noSkilltree": "Nessuna Albero Abilità",
+    "baseSkilltree": "Base Skilltree",
+    "baseSkilltreeHelp": "BaseSkilltree — like NoSkilltree, but a pet on another BaseSkilltree tree can also switch sideways to this one",
     "custom": "Personalizzato",
     "customKey": "Tasto Personalizzato",
     "customKeyPlaceholder": "Nome Personalizzato",
@@ -140,6 +142,9 @@
     "previewTitle": "Anteprima inventario",
     "requiresLevel": "Richiede il livello {{level}}",
     "clickToApply": "Clicca per applicare",
+    "switchHint": "Right-click to switch to another skilltree",
+    "switchCost": "Costs the configured SwitchFee",
+    "canSwitchTo": "Can switch to",
     "noneAvailable": "Ci sono abilità <red>no</red> disponibili per <aqua>{{species}}</aqua>.",
     "eligibleCount": "{{count}} idoneo"
   },
