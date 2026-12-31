@@ -66,6 +66,8 @@
     "permissionPlaceholder": "صلاحية الاختبار",
     "skilltree": "Skilltree",
     "noSkilltree": "لا يوجد شجرة مهارة",
+    "baseSkilltree": "Base Skilltree",
+    "baseSkilltreeHelp": "BaseSkilltree — like NoSkilltree, but a pet on another BaseSkilltree tree can also switch sideways to this one",
     "custom": "مخصص",
     "customKey": "مفتاح مخصص",
     "customKeyPlaceholder": "اسم العميل",
@@ -140,6 +142,9 @@
     "previewTitle": "معاينة المخزون",
     "requiresLevel": "يتطلب المستوى {{level}}",
     "clickToApply": "انقر للتطبيق",
+    "switchHint": "Right-click to switch to another skilltree",
+    "switchCost": "Costs the configured SwitchFee",
+    "canSwitchTo": "Can switch to",
     "noneAvailable": "هناك أشجار <red>لا</red> مهارات متوفرة ل <aqua>{{species}}</aqua>.",
     "eligibleCount": "{{count}} مؤهل"
   },
