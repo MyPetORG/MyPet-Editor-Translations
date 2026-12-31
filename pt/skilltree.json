@@ -66,6 +66,8 @@
     "permissionPlaceholder": "Permissão",
     "skilltree": "Skilltree",
     "noSkilltree": "Nenhuma Árvore de Habilidades",
+    "baseSkilltree": "Base Skilltree",
+    "baseSkilltreeHelp": "BaseSkilltree — like NoSkilltree, but a pet on another BaseSkilltree tree can also switch sideways to this one",
     "custom": "Personalizado",
     "customKey": "Chave personalizada",
     "customKeyPlaceholder": "Nome",
@@ -140,6 +142,9 @@
     "previewTitle": "Pré-visualização do inventário",
     "requiresLevel": "Requer nível {{level}}",
     "clickToApply": "Clique para aplicar",
+    "switchHint": "Right-click to switch to another skilltree",
+    "switchCost": "Costs the configured SwitchFee",
+    "canSwitchTo": "Can switch to",
     "noneAvailable": "There are <red>no</red> skilltrees available for <aqua>{{species}}</aqua>.",
     "eligibleCount": "{{count}} elegível"
   },
