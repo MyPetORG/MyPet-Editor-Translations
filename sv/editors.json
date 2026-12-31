@@ -211,6 +211,10 @@
       "Update_Check": {
         "label": "Sök efter uppdateringar"
       },
+      "Skilltree_Check-Updates": {
+        "label": "Check for default skilltree updates",
+        "help": "Tells admins in the console and when they join if the default skilltrees have a newer version. Nothing is changed or downloaded."
+      },
       "Update_Download": {
         "label": "Ladda ner uppdateringar"
       }
