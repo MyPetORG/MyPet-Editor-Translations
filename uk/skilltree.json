@@ -66,6 +66,8 @@
     "permissionPlaceholder": "Тестування дозволу",
     "skilltree": "Skilltree",
     "noSkilltree": "Без Скіллдерева",
+    "baseSkilltree": "Base Skilltree",
+    "baseSkilltreeHelp": "BaseSkilltree — like NoSkilltree, but a pet on another BaseSkilltree tree can also switch sideways to this one",
     "custom": "Користувацька",
     "customKey": "Спеціальний ключ",
     "customKeyPlaceholder": "Користувальницьке ім'я",
@@ -140,6 +142,9 @@
     "previewTitle": "Попередній перегляд інвентарю",
     "requiresLevel": "Вимагає рівень {{level}}",
     "clickToApply": "Натисніть для застосування",
+    "switchHint": "Right-click to switch to another skilltree",
+    "switchCost": "Costs the configured SwitchFee",
+    "canSwitchTo": "Can switch to",
     "noneAvailable": "Відсутні <red>навички та навичок</red> для <aqua>{{species}}</aqua>.",
     "eligibleCount": "{{count}} eligible"
   },
