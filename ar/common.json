@@ -208,6 +208,7 @@
     "noNetChange": "لا يوجد تغيير في الشبكة",
     "localeSummary": "{{keys}} key(s) across {{langs}} language(s)",
     "applyFailed": "فشل في تطبيق التغييرات",
+    "defaultsNotKept": "Your changes were saved, but the server kept its previous record of which default skilltrees are installed. See the server console for details.",
     "files": {
       "config": "Main Config (config.yml)",
       "petConfig": "Pet Types (pet-config.yml)",
@@ -215,7 +216,10 @@
       "petShops": "Pet Shops (pet-shops.yml)",
       "skilltrees": "أشجار المهارات",
       "locale": "محلي"
-    }
+    },
+    "defaultsRecord": "Default skilltree record",
+    "defaultsRecordTag_one": "updated ({{count}} entry)",
+    "defaultsRecordTag_other": "updated ({{count}} entries)"
   },
   "sessionClosed": {
     "title": "تم إغلاق الجلسة",
