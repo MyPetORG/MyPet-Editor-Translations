@@ -66,6 +66,8 @@
     "permissionPlaceholder": "Test-Berechtigung",
     "skilltree": "Skilltree",
     "noSkilltree": "Kein Fähigkeitsbaum",
+    "baseSkilltree": "Base Skilltree",
+    "baseSkilltreeHelp": "BaseSkilltree — like NoSkilltree, but a pet on another BaseSkilltree tree can also switch sideways to this one",
     "custom": "Eigene",
     "customKey": "Eigener Schlüssel",
     "customKeyPlaceholder": "Eigener Name",
@@ -140,6 +142,9 @@
     "previewTitle": "Inventar-Vorschau",
     "requiresLevel": "Benötigt Level {{level}}",
     "clickToApply": "Zum Anwenden klicken",
+    "switchHint": "Right-click to switch to another skilltree",
+    "switchCost": "Costs the configured SwitchFee",
+    "canSwitchTo": "Can switch to",
     "noneAvailable": "Für <aqua>{{species}}</aqua> stehen <red>keine</red> Skillbäume zur Verfügung.",
     "eligibleCount": "{{count}} berechtigt"
   },
