@@ -66,6 +66,8 @@
     "permissionPlaceholder": "Разрешение на тест",
     "skilltree": "Дерево навыков",
     "noSkilltree": "Нет дерева навыков",
+    "baseSkilltree": "Base Skilltree",
+    "baseSkilltreeHelp": "BaseSkilltree — like NoSkilltree, but a pet on another BaseSkilltree tree can also switch sideways to this one",
     "custom": "Пользовательский",
     "customKey": "Пользовательский ключ",
     "customKeyPlaceholder": "Пользовательское имя",
@@ -140,6 +142,9 @@
     "previewTitle": "Просмотр инвентаря",
     "requiresLevel": "Требуется уровень {{level}}",
     "clickToApply": "Нажмите, чтобы применить",
+    "switchHint": "Right-click to switch to another skilltree",
+    "switchCost": "Costs the configured SwitchFee",
+    "canSwitchTo": "Can switch to",
     "noneAvailable": "There are <red>no</red> skilltrees available for <aqua>{{species}}</aqua>.",
     "eligibleCount": "{{count}} eligible"
   },
