@@ -66,6 +66,8 @@
     "permissionPlaceholder": "Testovat oprávnění",
     "skilltree": "Skilltree",
     "noSkilltree": "Žádný dovednostní strom",
+    "baseSkilltree": "Base Skilltree",
+    "baseSkilltreeHelp": "BaseSkilltree — like NoSkilltree, but a pet on another BaseSkilltree tree can also switch sideways to this one",
     "custom": "Vlastní",
     "customKey": "Vlastní klíč",
     "customKeyPlaceholder": "Vlastní jméno",
@@ -140,6 +142,9 @@
     "previewTitle": "Náhled inventáře",
     "requiresLevel": "Vyžaduje úroveň {{level}}",
     "clickToApply": "Kliknutím aplikujete",
+    "switchHint": "Right-click to switch to another skilltree",
+    "switchCost": "Costs the configured SwitchFee",
+    "canSwitchTo": "Can switch to",
     "noneAvailable": "<red>nejsou k dispozici žádné</red> dovednosti pro <aqua>{{species}}</aqua>.",
     "eligibleCount": "{{count}} způsobilý"
   },
