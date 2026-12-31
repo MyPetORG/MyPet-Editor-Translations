@@ -66,6 +66,8 @@
     "permissionPlaceholder": "Permisiune de testare",
     "skilltree": "Skilltree",
     "noSkilltree": "Fără Abilitate",
+    "baseSkilltree": "Base Skilltree",
+    "baseSkilltreeHelp": "BaseSkilltree — like NoSkilltree, but a pet on another BaseSkilltree tree can also switch sideways to this one",
     "custom": "Personalizat",
     "customKey": "Cheie personalizată",
     "customKeyPlaceholder": "Nume personalizat",
@@ -140,6 +142,9 @@
     "previewTitle": "Previzualizare inventar",
     "requiresLevel": "Necesită nivel {{level}}",
     "clickToApply": "Click pentru a aplica",
+    "switchHint": "Right-click to switch to another skilltree",
+    "switchCost": "Costs the configured SwitchFee",
+    "canSwitchTo": "Can switch to",
     "noneAvailable": "Nu există deprinderi <red></red> disponibile pentru <aqua>{{species}}</aqua>.",
     "eligibleCount": "{{count}} eligibil"
   },
