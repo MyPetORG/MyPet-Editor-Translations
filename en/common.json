@@ -69,17 +69,17 @@
   "tooltip": {
     "breakdown": "Breakdown",
     "total": "Total",
-    "goHome": "Go to home",
+    "goHome": "Go to Settings",
     "allChangesSaved": "All changes saved",
     "saveChanges": "Save changes",
     "importFile": "Import .st.json",
     "loadDefaults": "Load default example trees",
     "exportZip": "Export all trees to a zip",
     "delete": "Delete",
-    "openDocs": "Open MyPet documentation",
     "switchToLight": "Switch to light mode",
     "switchToDark": "Switch to dark mode",
-    "tipOnKofi": "Support this project on Ko-fi"
+    "tipOnKofi": "Support this project on Ko-fi",
+    "openDocs": "Open MyPet documentation"
   },
   "footer": {
     "builtBy": "built with ❤️ by",
@@ -103,13 +103,39 @@
     "order": "Order {{order}}",
     "expand": "Expand",
     "collapse": "Collapse",
-    "expandSidebar": "Expand sidebar",
-    "collapseSidebar": "Collapse sidebar",
     "reorder": "Reorder",
     "dragToReorder": "Drag to reorder",
-    "reviewSave": "Review & Save",
+    "reviewSave": "Review & save",
     "nothingToSave": "No unsaved changes",
     "configSections": "Configuration sections",
+    "unsavedChanges": "Unsaved changes",
+    "languageListFailed": "Couldn't load the default language list from GitHub — showing server languages only.",
+    "mainNav": "Main navigation",
+    "search": "Search settings, pets, text…",
+    "openNav": "Open navigation",
+    "closeNav": "Close navigation",
+    "docs": "Docs",
+    "unsavedCount_one": "{{count}} unsaved change",
+    "unsavedCount_other": "{{count}} unsaved changes",
+    "nav": {
+      "groups": {
+        "server": "Server",
+        "pets": "Pets",
+        "progression": "Progression",
+        "text": "Text"
+      },
+      "settings": "Settings",
+      "petTypes": "Pet Types",
+      "petShops": "Pet Shops",
+      "skilltrees": "Skilltrees",
+      "mobXp": "Mob XP",
+      "languages": "Languages",
+      "menus": "Menus"
+    },
+    "expandSidebar": "Expand sidebar",
+    "collapseSidebar": "Collapse sidebar",
+    "whatsNew": "What's new",
+    "resize": "Resize sidebar",
     "category": {
       "general": "General",
       "pets": "Pets",
@@ -118,9 +144,7 @@
       "locale": "Locale",
       "hooks": "Hooks",
       "menus": "Menus"
-    },
-    "resize": "Resize sidebar",
-    "languageListFailed": "Couldn't load the default language list from GitHub — showing server languages only."
+    }
   },
   "session": {
     "noWorkspace": "No workspace loaded",
@@ -145,7 +169,8 @@
       "awaiting-trust": "Awaiting trust",
       "connected": "Live"
     },
-    "demoMode": "Demo mode"
+    "demoMode": "Demo mode",
+    "demoPill": "Demo mode · example data, nothing is written"
   },
   "editors": {
     "config": {
@@ -187,44 +212,71 @@
     "endedSubtitle": "The server closed it, or it timed out. Run <0>/mypet editor</0> in-game to start a new one, then open the fresh link it gives you."
   },
   "reviewSave": {
-    "title": "Review & Save",
+    "title": "Review & save",
+    "summary": "{{changes}} in {{files}}. Saving writes to the server and MyPet reloads the file.",
+    "changeCount_one": "{{count}} change",
+    "changeCount_other": "{{count}} changes",
+    "fileCount_one": "{{count}} file",
+    "fileCount_other": "{{count}} files",
     "noChanges": "No unsaved changes.",
-    "summary_one": "{{count}} file with unsaved changes",
-    "summary_other": "{{count}} files with unsaved changes",
+    "includeAlways": "Every changed file is saved together; leaving one out is not supported yet.",
+    "open": "Open",
+    "revert": "Revert",
+    "revertTitle": "Put {{key}} back to its saved value",
     "tagRemoved": "removed",
     "tagAdded": "added",
+    "tagModified": "modified",
+    "tagBroken": "broken file edited",
+    "defaultsRecord": "Default skilltree record",
+    "defaultsRecordTag_one": "updated ({{count}} entry)",
+    "defaultsRecordTag_other": "updated ({{count}} entries)",
     "empty": "(empty)",
-    "apply": "Apply Changes",
-    "applying": "Applying…",
-    "hintNoChanges": "No changes to apply.",
+    "secretHidden": "Hidden: this value is a secret",
+    "showYamlDiff": "Show YAML diff",
+    "yamlGap_one": "{{count}} unchanged line",
+    "yamlGap_other": "{{count}} unchanged lines",
+    "keepEditing": "Keep editing",
+    "save_one": "Save {{count}} file to server",
+    "save_other": "Save {{count}} files to server",
+    "saving": "Saving…",
+    "hintNoChanges": "No changes to save.",
     "hintNotConnected": "Connect a live session first — run /mypet editor and authorize the browser.",
     "hintNoSession": "No active session.",
     "hintReady": "Write these changes to the server and reload.",
+    "demoNotice": "Nothing is saved in demo mode.",
+    "backupNotice": "The current file is kept as {{file}} so you can roll back.",
     "formattingOnly": "Formatting only (no value changes)",
+    "localeLang": "{{added}} added, {{removed}} removed, {{changed}} changed",
+    "applyFailed": "Failed to save changes",
+    "defaultsNotKept": "Your changes were saved, but the server kept its previous record of which default skilltrees are installed. See the server console for details.",
+    "skilltreeErrors_one": "{{count}} skilltree has validation errors: {{names}}. Saving is still possible, but these trees may not work as expected on the server.",
+    "skilltreeErrors_other": "{{count}} skilltrees have validation errors: {{names}}. Saving is still possible, but these trees may not work as expected on the server.",
+    "files": {
+      "config": "Settings",
+      "petConfig": "Pet Types",
+      "expConfig": "Mob XP",
+      "petShops": "Pet Shops",
+      "skilltrees": "Skilltrees",
+      "locale": "Languages",
+      "menus": "Menus",
+      "hooksConfig": "Hooks (hooks-config.yml)"
+    },
+    "noNetChange": "No net change: the edits cancel out.",
+    "summary_one": "{{count}} file with unsaved changes",
+    "summary_other": "{{count}} files with unsaved changes",
+    "apply": "Apply Changes",
+    "applying": "Applying…",
     "stAdded": "{{count}} added",
     "stRemoved": "{{count}} removed",
     "stModified": "{{count}} modified",
     "stBroken": "{{count}} broken file(s) changed",
-    "noNetChange": "no net change",
-    "localeSummary": "{{keys}} key(s) across {{langs}} language(s)",
-    "applyFailed": "Failed to apply changes",
-    "defaultsNotKept": "Your changes were saved, but the server kept its previous record of which default skilltrees are installed. See the server console for details.",
-    "files": {
-      "config": "Main Config (config.yml)",
-      "petConfig": "Pet Types (pet-config.yml)",
-      "expConfig": "Mob XP (exp-config.yml)",
-      "petShops": "Pet Shops (pet-shops.yml)",
-      "skilltrees": "Skilltrees",
-      "locale": "Locale"
-    },
-    "defaultsRecord": "Default skilltree record",
-    "defaultsRecordTag_one": "updated ({{count}} entry)",
-    "defaultsRecordTag_other": "updated ({{count}} entries)"
+    "localeSummary": "{{keys}} key(s) across {{langs}} language(s)"
   },
   "sessionClosed": {
     "title": "Session closed",
     "body": "The web editor session has ended (closed in-game, or timed out). Changes can no longer be saved — run <0>/mypet editor</0> again to start a new session.",
-    "viewReadOnly": "View read-only"
+    "viewReadOnly": "View read-only",
+    "unsavedChanges": "You have unsaved changes"
   },
   "changelog": {
     "title": "What's new in the editor",
@@ -238,5 +290,49 @@
   "field": {
     "noneSelected": "— none —",
     "current": "{{value}} (current)"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "settingRow": {
+    "edited": "Edited",
+    "editedWas": "Edited · was {{value}}"
+  },
+  "chipInput": {
+    "add": "Add…",
+    "remove": "Remove {{value}}",
+    "addTo": "Add to {{list}}"
+  },
+  "sectionIndex": {
+    "label": "Sections"
+  },
+  "keyHint": {
+    "label": "Config key: {{key}}",
+    "caption": "Key in config.yml"
+  },
+  "palette": {
+    "title": "Search the configuration",
+    "placeholder": "Search settings, pets, shops, skilltrees, text, menus…",
+    "results": "Search results",
+    "empty": "Nothing matches “{{query}}”.",
+    "more_one": "{{count}} more — keep typing to narrow it down",
+    "more_other": "{{count}} more — keep typing to narrow it down",
+    "kinds": {
+      "page": "Page",
+      "setting": "Setting",
+      "petType": "Pet type",
+      "petShop": "Pet shop",
+      "skilltree": "Skilltree",
+      "language": "Language",
+      "menu": "Menu",
+      "text": "Text"
+    },
+    "hints": {
+      "navigate": "to navigate",
+      "open": "to open",
+      "close": "to close",
+      "escKey": "esc"
+    }
   }
 }

@@ -4,77 +4,320 @@
     "viewFile": "View file",
     "actions": "Actions",
     "parseError": "YAML parse error: {{message}}",
-    "notImplemented": "This editor is not yet implemented. Navigation is wired up so you can select this entry, but the form is not ready."
+    "notImplemented": "This editor is not yet implemented. Navigation is wired up so you can select this entry, but the form is not ready.",
+    "loading": "Loading editor…",
+    "viewYaml": "View YAML"
   },
   "configEditor": {
-    "sections": "Config sections",
+    "title": "Settings",
+    "subtitle_one": "{{count}} section · changes apply after Review & save",
+    "subtitle_other": "{{count}} sections · changes apply after Review & save",
+    "sections": "Settings sections",
+    "railHint": "The ⓘ next to a setting shows its key in config.yml. Edited settings show <0>Edited</0> and their previous value.",
+    "enabled": "Enabled",
     "tabs": {
       "general": "General",
       "database": "Database",
       "respawn": "Respawn",
       "hunger": "Hunger",
       "experience": "Experience",
-      "permissions": "Permissions",
       "names": "Names",
       "skills": "Skills",
-      "updates": "Updates"
+      "updates": "Updates",
+      "permissions": "Permissions"
+    },
+    "sectionHelp": {
+      "general": "Combat, taming, pet limits and server-wide options.",
+      "database": "Where pets are stored. Changing the type needs a server restart.",
+      "respawn": "Wait time in seconds = factor × pet level + fixed",
+      "hunger": "Pets lose saturation over time and must be fed.",
+      "experience": "How pets gain levels. Per-mob XP lives under Progression › Mob XP.",
+      "names": "Pet names and the tag above a pet's head.",
+      "skills": "Skilltree assignment and the items that trigger skills.",
+      "updates": ""
+    },
+    "groups": {
+      "combat": "Combat",
+      "taming": "Taming",
+      "pets": "Pets",
+      "server": "Server",
+      "waitTime": "Wait time",
+      "economy": "Economy",
+      "gaining": "Gaining XP",
+      "losing": "Losing XP",
+      "curve": "Level curve",
+      "namingRules": "Naming rules",
+      "nameTag": "Name tag",
+      "choosing": "Choosing a skilltree",
+      "fees": "Switching trees",
+      "items": "Items and costs",
+      "backpack": "Backpack"
+    },
+    "advanced": {
+      "database": "Advanced: migration and load delay",
+      "experience": "Advanced: curve numbers"
+    },
+    "units": {
+      "blocks": "blocks",
+      "seconds": "s",
+      "ticks": "ticks",
+      "percent": "%",
+      "times": "×",
+      "coins": "coins",
+      "hp": "hp",
+      "chars": "chars",
+      "xp": "XP"
+    },
+    "placeholders": {
+      "autoDetect": "Auto-detect",
+      "unlimited": "Unlimited",
+      "none": "none",
+      "prefix": "prefix",
+      "suffix": "suffix"
+    },
+    "pair": {
+      "factor": "factor",
+      "fixed": "fixed",
+      "timesLevelPlus": "× level +",
+      "either": "{{unit}} or",
+      "ofCurrent": "{{unit}} of current",
+      "plus": "{{unit}} +",
+      "name": "name"
+    },
+    "flagOptions": {
+      "manual": "Manual",
+      "automatic": "Automatic",
+      "random": "Random"
+    },
+    "secret": {
+      "set": "Set",
+      "notSet": "Not set",
+      "setAction": "Set",
+      "replace": "Replace"
     },
     "fields": {
       "OwnerCanAttackPet": {
-        "label": "Owner Can Attack Pet"
+        "label": "Owner can attack their own pet",
+        "help": "Lets a player damage a pet they own."
+      },
+      "OwnerThornsDamagePet": {
+        "label": "Owner's Thorns armor hurts the pet",
+        "help": "Off by default because a ridden Ender Dragon triggers its rider's Thorns every tick."
       },
       "DisablePetVersusPlayer": {
-        "label": "Disable Pet vs Player"
+        "label": "Pets can fight players",
+        "help": "Off writes <0>DisablePetVersusPlayer: true</0>."
       },
       "PetKillsGivePlayerRewards": {
-        "label": "Pet Kills Give Player Rewards"
+        "label": "Pet kills give the player rewards",
+        "help": "Mob drops and XP go to the owner."
+      },
+      "Permissions_Extended": {
+        "label": "Extended permissions",
+        "help": "Require a <0>MyPet.pet.*</0> node per pet type."
       },
       "OverwriteLanguages": {
-        "label": "Overwrite Language",
-        "help": "Force a locale code (e.g. en, de_DE). Blank = auto-detect."
+        "label": "Force language",
+        "help": "Locale code such as en or de_DE. Blank follows each player's client."
       },
       "Leash_AllowRanged": {
-        "label": "Allow Ranged Leashing"
+        "label": "Allow ranged leashing",
+        "help": "Tame from a distance instead of adjacent."
       },
       "Leash_Consume": {
-        "label": "Consume Leash Item"
+        "label": "Consume the leash item",
+        "help": "Remove one leash from the inventory on tame."
+      },
+      "Max-Active-Pet-Count": {
+        "label": "Max active pets per player",
+        "help": "Players also need <0>MyPet.petlimit.active.N</0>. 1 turns multi-pet off."
+      },
+      "Repository_Type": {
+        "label": "Storage",
+        "help": "SQLite needs no setup. MySQL shares pets across servers. Changing the type needs a server restart."
+      },
+      "Repository_MySQL_Host": {
+        "label": "Host"
+      },
+      "Repository_MySQL_Port": {
+        "label": "Port"
+      },
+      "Repository_MySQL_Database": {
+        "label": "Database"
+      },
+      "Repository_MySQL_User": {
+        "label": "User"
+      },
+      "Repository_MySQL_Password": {
+        "label": "Password"
+      },
+      "Repository_MySQL_TablePrefix": {
+        "label": "Table prefix"
+      },
+      "Repository_MySQL_CharacterEncoding": {
+        "label": "Character encoding"
+      },
+      "Repository_MySQL_MaxConnections": {
+        "label": "Max connections"
+      },
+      "Repository_ConvertFrom": {
+        "label": "Convert from",
+        "help": "Migrate pets from another storage type on the next start, then clear this."
+      },
+      "Repository_LoadDelay": {
+        "label": "Load delay",
+        "help": "Wait this long after start before loading pets."
+      },
+      "Respawn_Time_Default": {
+        "label": "Default wait",
+        "help": "After a pet dies to anything but a player."
+      },
+      "Respawn_Time_Player": {
+        "label": "Wait after a player kill",
+        "help": "When another player killed the pet."
+      },
+      "Respawn_Time_Disabled": {
+        "label": "Skip the wait entirely",
+        "help": "Pets respawn at once. Writes <0>Respawn.Time.Disabled</0>."
+      },
+      "Respawn_EconomyCost": {
+        "label": "Pay to skip the wait",
+        "help": "Economy cost = factor × level + fixed. Needs Vault."
+      },
+      "HungerSystem_Time": {
+        "label": "Hunger tick",
+        "help": "Seconds between each point of saturation lost."
+      },
+      "HungerSystem_SaturationPerFeed": {
+        "label": "Saturation per feed",
+        "help": "Points restored by one food item."
+      },
+      "HungerSystem_Damage": {
+        "label": "Damage when starving",
+        "help": "Per tick at zero saturation = factor × level + fixed."
+      },
+      "Exp_LevelCap": {
+        "label": "Level cap",
+        "help": "Pets stop levelling here."
+      },
+      "Exp_Modifier_Global": {
+        "label": "Global XP multiplier",
+        "help": "Applied to every XP gain."
+      },
+      "Exp_Passive_PercentPerMonster": {
+        "label": "Passive XP from the owner's kills",
+        "help": "Share of a mob's XP the pet gets when the owner kills it."
+      },
+      "Exp_DamageWeightedExperienceDistribution": {
+        "label": "Split XP by damage dealt",
+        "help": "Several pets share a kill in proportion to damage."
+      },
+      "Exp_Loss_Drop": {
+        "label": "Lose XP on death",
+        "help": "Takes the larger of the two amounts below."
+      },
+      "Exp_Loss": {
+        "label": "Amount lost"
+      },
+      "LevelSystem_CalculationMode": {
+        "label": "Level curve",
+        "help": "XP needed per level. The curve numbers below apply to Linear, Power and Exponential only."
+      },
+      "LevelSystem_Curve_Linear_Base": {
+        "label": "Linear · base"
+      },
+      "LevelSystem_Curve_Power_Factor": {
+        "label": "Power · factor"
+      },
+      "LevelSystem_Curve_Power_Exponent": {
+        "label": "Power · exponent"
+      },
+      "LevelSystem_Curve_Exponential_Base": {
+        "label": "Exponential · base"
+      },
+      "LevelSystem_Curve_Exponential_Growth": {
+        "label": "Exponential · growth"
+      },
+      "Name_MaxLength": {
+        "label": "Max name length"
+      },
+      "Name_Tag_Show": {
+        "label": "Show name tag"
+      },
+      "Name_Tag": {
+        "label": "Name tag format",
+        "help": "MiniMessage text around the pet's name. Both sides support <level>, <owner> and, with PlaceholderAPI installed, any %placeholder% resolved for the owner. Refreshes on spawn and level-up, not every tick."
+      },
+      "Name_Filter": {
+        "label": "Filtered words",
+        "help": "Names containing these are rejected. Press Enter to add."
+      },
+      "Skilltree_Assignment": {
+        "label": "Assignment",
+        "help": "Manual lets the player pick. Automatic picks the first eligible tree; Random picks any."
+      },
+      "Skilltree_ChooseOnce": {
+        "label": "Choose once",
+        "help": "The first choice is final."
+      },
+      "Skilltree_PreventLevellingWithout": {
+        "label": "No levelling without a skilltree",
+        "help": "XP is held until a tree is chosen."
+      },
+      "Skilltree_SwitchFee": {
+        "label": "Fee to switch trees",
+        "help": "Charged in coins plus a share of the pet's XP."
+      },
+      "Skilltree_SwitchFee_Admin": {
+        "label": "Admins pay the fee too"
+      },
+      "Skill_Control_Item": {
+        "label": "Control skill item"
+      },
+      "Skill_Ride_Item": {
+        "label": "Ride skill item"
+      },
+      "Skill_Ride_HungerPerMeter": {
+        "label": "Hunger per metre ridden"
+      },
+      "Skill_Beacon_HungerDecreaseTime": {
+        "label": "Beacon hunger drain"
+      },
+      "Skill_Backpack_Creative": {
+        "label": "Backpack opens in creative mode"
+      },
+      "Skill_Backpack_DropWhenOwnerDies": {
+        "label": "Backpack drops when the owner dies"
+      },
+      "Update_Check": {
+        "label": "Check for updates on start"
+      },
+      "Skilltree_Check-Updates": {
+        "label": "Check for default skilltree updates",
+        "help": "Tells admins in the console and when they join if the default skilltrees have a newer version. Nothing is changed or downloaded."
+      },
+      "Update_Download": {
+        "label": "Download updates automatically",
+        "help": "Installs on the next restart."
+      },
+      "GUI_Sound-Volume": {
+        "label": "Menu sound volume",
+        "help": "Scales every menu sound (opening, closing, clicks, page turns) for everyone on the server. 1 keeps each menu's own volume, 0.5 halves it, 0 mutes menu sounds. Pet sounds are not affected."
+      },
+      "Store-Oldest-When-Full": {
+        "label": "Store the oldest pet when full",
+        "help": "When every pet slot is full, acquiring another pet (taming, buying, trading, Creaking capture) stores the pet the player switched to longest ago instead of refusing. At an active-pet cap of 1 this means leashing any mob with a lead stores the current pet and tames the new one. With this on, the MyPet.shop.storage permission has no effect, because a full-roster purchase is activated rather than sent to storage; it only matters when this is off."
+      },
+      "Admin-Remove-Drops-Items": {
+        "label": "Pet removal by an admin drops its items",
+        "help": "When an admin deletes a pet with /petadmin remove, drop everything it carries (saddle, harness, armor and other equipment, a chested mount's chest and its contents, the backpack) where it stands, the way releasing a pet does. A pet that is not out (sent away, or dead and waiting to respawn) is called to its owner first, so its items drop there; if it cannot come out, only its backpack drops. Off deletes the items with the pet."
+      },
+      "Repository_MySQL_LeakDetectionThreshold": {
+        "label": "Leak detection threshold",
+        "help": "How long MyPet may hold one database connection before the console logs an \"Apparent connection leak detected\" warning. Raise it if slow migrations or a busy MySQL server trigger that warning; 0 turns the check off. 1 is treated as 2, and the most is 1800. Takes effect after a server restart."
       },
       "Entity_FollowStartDistance": {
         "label": "Follow Start Distance"
-      },
-      "Repository_Type": {
-        "label": "Repository Type"
-      },
-      "Repository_ConvertFrom": {
-        "label": "Convert From",
-        "help": "Optional: migrate from another backend on next start."
-      },
-      "Repository_LoadDelay": {
-        "label": "Load Delay (ticks)"
-      },
-      "Repository_MySQL_Host": {
-        "label": "MySQL Host"
-      },
-      "Repository_MySQL_Port": {
-        "label": "MySQL Port"
-      },
-      "Repository_MySQL_Database": {
-        "label": "MySQL Database"
-      },
-      "Repository_MySQL_User": {
-        "label": "MySQL User"
-      },
-      "Repository_MySQL_Password": {
-        "label": "MySQL Password"
-      },
-      "Repository_MySQL_TablePrefix": {
-        "label": "Table Prefix"
-      },
-      "Repository_MySQL_CharacterEncoding": {
-        "label": "Character Encoding"
-      },
-      "Repository_MySQL_MaxConnections": {
-        "label": "Max Connections"
       },
       "Respawn_Time_Default_Factor": {
         "label": "Default Time Factor"
@@ -88,9 +331,6 @@
       "Respawn_Time_Player_Fixed": {
         "label": "Player Time Fixed"
       },
-      "Respawn_Time_Disabled": {
-        "label": "Respawn Time Disabled"
-      },
       "Respawn_EconomyCost_Factor": {
         "label": "Economy Cost Factor"
       },
@@ -100,26 +340,11 @@
       "HungerSystem_Active": {
         "label": "Hunger System Active"
       },
-      "HungerSystem_Time": {
-        "label": "Hunger Tick Time"
-      },
-      "HungerSystem_SaturationPerFeed": {
-        "label": "Saturation Per Feed"
-      },
       "HungerSystem_Damage_Factor": {
         "label": "Damage Factor"
       },
       "HungerSystem_Damage_Fixed": {
         "label": "Damage Fixed"
-      },
-      "Exp_LevelCap": {
-        "label": "Level Cap"
-      },
-      "Exp_DamageWeightedExperienceDistribution": {
-        "label": "Damage-Weighted XP Distribution"
-      },
-      "Exp_Loss_Drop": {
-        "label": "Lose XP on Death"
       },
       "Exp_Loss_Fixed": {
         "label": "XP Loss (fixed)"
@@ -127,47 +352,11 @@
       "Exp_Loss_Percent": {
         "label": "XP Loss (percent)"
       },
-      "Exp_Modifier_Global": {
-        "label": "Global XP Modifier"
-      },
-      "Exp_Passive_PercentPerMonster": {
-        "label": "Passive % Per Monster"
-      },
-      "LevelSystem_CalculationMode": {
-        "label": "Level Calculation Mode"
-      },
-      "LevelSystem_Curve_Linear_Base": {
-        "label": "Curve · Linear Base"
-      },
-      "LevelSystem_Curve_Power_Factor": {
-        "label": "Curve · Power Factor"
-      },
-      "LevelSystem_Curve_Power_Exponent": {
-        "label": "Curve · Power Exponent"
-      },
-      "LevelSystem_Curve_Exponential_Base": {
-        "label": "Curve · Exponential Base"
-      },
-      "LevelSystem_Curve_Exponential_Growth": {
-        "label": "Curve · Exponential Growth"
-      },
-      "Permissions_Extended": {
-        "label": "Extended Permissions"
-      },
-      "Name_MaxLength": {
-        "label": "Max Name Length"
-      },
-      "Name_Tag_Show": {
-        "label": "Show Name Tag"
-      },
       "Name_Tag_Prefix": {
         "label": "Name Tag Prefix"
       },
       "Name_Tag_Suffix": {
         "label": "Name Tag Suffix"
-      },
-      "Name_Filter": {
-        "label": "Filtered Words (one per line)"
       },
       "Skilltree_AutomaticAssignment": {
         "label": "Automatic Assignment"
@@ -175,58 +364,53 @@
       "Skilltree_RandomAssignment": {
         "label": "Random Assignment"
       },
-      "Skilltree_ChooseOnce": {
-        "label": "Choose Once"
-      },
-      "Skilltree_PreventLevellingWithout": {
-        "label": "Prevent Levelling Without Skilltree"
-      },
-      "Skilltree_SwitchFee_Admin": {
-        "label": "Switch Fee for Admins"
-      },
       "Skilltree_SwitchFee_Fixed": {
         "label": "Switch Fee (fixed)"
       },
       "Skilltree_SwitchFee_Percent": {
         "label": "Switch Fee (percent)"
-      },
-      "Skill_Control_Item": {
-        "label": "Control Skill Item"
-      },
-      "Skill_Ride_Item": {
-        "label": "Ride Skill Item"
-      },
-      "Skill_Ride_HungerPerMeter": {
-        "label": "Ride Hunger Per Meter"
-      },
-      "Skill_Beacon_HungerDecreaseTime": {
-        "label": "Beacon Hunger Decrease Time"
-      },
-      "Skill_Backpack_Creative": {
-        "label": "Backpack Opens in Creative"
-      },
-      "Skill_Backpack_DropWhenOwnerDies": {
-        "label": "Backpack Drops When Owner Dies"
-      },
-      "Update_Check": {
-        "label": "Check for Updates"
-      },
-      "Skilltree_Check-Updates": {
-        "label": "Check for default skilltree updates",
-        "help": "Tells admins in the console and when they join if the default skilltrees have a newer version. Nothing is changed or downloaded."
-      },
-      "Update_Download": {
-        "label": "Download Updates"
       }
     }
   },
   "menuEditor": {
     "title": "Menu — {{menuId}}",
-    "selectMenu": "Select a menu from the sidebar.",
     "notFound": "Menu <0>{{menuId}}</0> not found in the workspace.",
+    "slotNoSection": "Slot {{slot}} — no section",
+    "pageTitle": "Menus",
+    "subtitle": "Lay out the in-game inventory menus. Click a slot to edit what it shows and does.",
+    "previewTextIn": "Preview text in",
+    "viewJson": "View JSON",
+    "menuList": "Menu list",
+    "slotInspector": "Slot inspector",
+    "noMenus": "This workspace has no menus.",
+    "pickMenu": "Pick a menu from the list to lay it out.",
+    "groups": {
+      "pet": "Pet",
+      "shop": "Shop",
+      "other": "Other"
+    },
+    "rowCount_one": "{{count}} row",
+    "rowCount_other": "{{count}} rows",
+    "rowsOption": "Rows: {{count}}",
+    "rowsSelect": "Number of rows",
+    "resetMenu": "Reset menu",
+    "confirmResetMenu": "Reset \"{{menuId}}\" to the shipped default? Every change to this menu is discarded.",
+    "confirmResetMenuTitle": "Reset menu",
+    "confirmResetMenuConfirm": "Reset",
+    "sections": "Sections",
+    "sectionChip_one": "{{sectionId}}, {{count}} slot",
+    "sectionChip_other": "{{sectionId}}, {{count}} slots",
+    "hint": "Drag a slot to move its section · click a slot to edit what it shows · hover a slot to see its in-game tooltip.",
+    "slotLabel": "Slot {{slot}}",
+    "slotLabelWithSection": "Slot {{slot}}, section {{sectionId}}",
+    "slotGrid": "Menu slots, 9 by {{rows}}",
+    "resizeList": "Resize menu list",
+    "resizeInspector": "Resize slot inspector",
+    "resizeHint": "Drag to resize · double-click to reset",
+    "previewTranslated": "Show translated text",
+    "selectMenu": "Select a menu from the sidebar.",
     "previewLanguage": "Preview language:",
     "slotWithSection": "Slot {{slot}} — section: <0>{{sectionId}}</0>",
-    "slotNoSection": "Slot {{slot}} — no section",
     "clickSlot": "Click a slot to select its section."
   },
   "mobXp": {
@@ -244,6 +428,9 @@
     "colMin": "Min",
     "colMax": "Max",
     "remove": "Remove {{name}}",
+    "confirmRemove": "Remove the custom mob \"{{name}}\" and its XP range?",
+    "confirmRemoveTitle": "Remove custom mob",
+    "confirmRemoveConfirm": "Remove",
     "tabs": {
       "Default": "Default",
       "Custom": "Custom"
@@ -255,32 +442,68 @@
     "promptCustomName": "Custom mob name (the mob’s exact display name, e.g. a MythicMobs id):"
   },
   "localeEditor": {
-    "title": "Locale — {{language}}",
-    "selectLanguage": "Select a language from the sidebar.",
+    "title": "Languages",
+    "subtitle_one": "Override any of MyPet's {{count}} player-facing strings per language. Untouched strings keep the bundled translation.",
+    "subtitle_other": "Override any of MyPet's {{count}} player-facing strings per language. Untouched strings keep the bundled translation.",
+    "subtitleNoCount": "Override MyPet's player-facing strings per language. Untouched strings keep the bundled translation.",
+    "selectLanguage": "Pick a language to edit its strings.",
+    "languageSelect": "Language",
+    "languageOption_one": "{{name}} · {{lang}} · {{count}} override",
+    "languageOption_other": "{{name}} · {{lang}} · {{count}} overrides",
+    "languageOptionCode_one": "{{lang}} · {{count}} override",
+    "languageOptionCode_other": "{{lang}} · {{count}} overrides",
+    "addLanguage": "Add a language…",
+    "promptLanguage": "Language code, as in the file name (e.g. de, pt_BR, sr_Cyrl):",
+    "invalidLanguage": "Language codes are two or three lowercase letters, optionally followed by _Region (e.g. de, pt_BR).",
+    "serverLanguages": "Players on this server use",
+    "openLanguage": "Edit {{lang}}",
+    "indexFailed": "Full language list unavailable (GitHub limit) — showing server languages",
+    "retryIndex": "Retry",
+    "importProperties": "Import .properties",
+    "importFailed": "That file could not be read as a .properties file.",
+    "importEmpty": "That file has no key=value lines to import.",
+    "confirmImport_one": "Import {{count}} override from {{file}} into {{language}}? Existing overrides with the same key are replaced.",
+    "confirmImport_other": "Import {{count}} overrides from {{file}} into {{language}}? Existing overrides with the same key are replaced.",
+    "confirmImportTitle": "Import overrides",
+    "confirmImportConfirm": "Import",
     "promptKey": "Override key (e.g. Message.Pet.Spawn):",
     "invalidKey": "Keys can’t contain spaces or \"=\".",
     "duplicateKey": "That key already has an override.",
-    "view": "Locale view",
-    "tabOverrides": "My overrides",
-    "tabAll": "All strings",
-    "searchPlaceholder": "Search keys or text…",
+    "view": "Scope",
+    "tabOverrides": "My overrides · {{count}}",
+    "tabAll": "All strings · {{count}}",
+    "searchPlaceholder": "Search keys or text",
     "searchLabel": "Search locale keys or text",
+    "sectionFilter": "Section",
+    "filterAll": "All",
+    "addOverride": "+ Add override",
+    "noOverrides": "No overrides for <0>{{language}}</0> yet. Switch to <1>All strings</1> to browse and override the bundled text.",
+    "noOverrideMatch": "No overrides match your search.",
+    "loadError": "Couldn’t load the bundled strings for <0>{{language}}</0> from GitHub. You can still add overrides by key.",
+    "loadingDefaults": "Loading the bundled strings…",
+    "noStringMatch": "No strings match your search.",
+    "colKey": "Key",
+    "colDefault": "Bundled text",
+    "colOverride": "Your override",
+    "colReset": "Reset",
+    "noDefault": "(not in the bundled file)",
+    "groupKeys_one": "{{count}} key",
+    "groupKeys_other": "{{count}} keys",
+    "groupOverridden_one": "{{count}} overridden",
+    "groupOverridden_other": "{{count}} overridden",
+    "overrideFor": "Override for {{key}}",
+    "showing": "Showing {{shown}} of {{total}} keys",
+    "loadMore": "Load more",
+    "placeholderHint": "placeholders like <0>{{placeholder}}</0> are filled in by the plugin",
+    "reset": "Reset {{key}} to the bundled text",
+    "confirmReset": "Remove your override for \"{{key}}\"? The bundled text will be used again.",
+    "confirmResetTitle": "Remove override",
+    "confirmResetConfirm": "Remove",
     "onlyOverridden": "Show only overridden",
     "overrideCount": "{{shown}} of {{total}} overrides",
     "keyCount_one": "{{count}} key",
     "keyCount_other": "{{count}} keys",
-    "addOverride": "+ Add override",
-    "noOverrides": "No overrides for <0>{{language}}</0> yet. Switch to <1>{{tabAll}}</1> to browse and override defaults.",
-    "noOverrideMatch": "No overrides match your search.",
-    "loadError": "Couldn’t load default strings for <0>{{language}}</0> from GitHub. You can still add overrides manually from the \"{{tabOverrides}}\" view.",
-    "loadingDefaults": "Loading default strings…",
-    "noStringMatch": "No strings match your search.",
-    "colKey": "Key",
-    "colDefault": "Default",
-    "colOverride": "Override",
-    "noDefault": "(no default)",
-    "remove": "Remove {{key}}",
-    "reset": "Reset {{key}} to default"
+    "remove": "Remove {{key}}"
   },
   "petShops": {
     "title": "Pet Shops",
@@ -289,42 +512,95 @@
     "invalidShopId": "Shop id may only contain letters, numbers, and underscores.",
     "duplicateShop": "A shop named \"{{key}}\" already exists.",
     "confirmDeleteShop": "Delete the \"{{name}}\" shop and all its pets?",
-    "addShop": "+ Add shop",
+    "confirmDeleteShopTitle": "Delete shop",
+    "confirmDeletePet": "Delete the pet \"{{name}}\" from this shop?",
+    "confirmDeletePetTitle": "Delete shop pet",
+    "confirmDeleteConfirm": "Delete",
+    "addShop": "New shop",
     "deleteShop": "Delete this shop",
+    "deleteShopHelp_one": "Removes {{name}} and its {{count}} listing. Players keep pets they already bought.",
+    "deleteShopHelp_other": "Removes {{name}} and its {{count}} listings. Players keep pets they already bought.",
+    "deleteShopAction": "Delete shop…",
     "noShops": "No shops defined. Add one to start selling pets.",
-    "displayName": "Display Name",
+    "displayName": "Display name",
     "defaultShop": "Default shop",
-    "defaultShopHint": "Opened by /petshop with no arguments.",
-    "menuPosition": "Menu Position",
-    "balanceType": "Balance Type",
-    "balanceTypeHint": "Where purchase money goes.",
-    "balanceOwner": "Balance Owner",
-    "balanceOwnerBank": "Vault bank name.",
-    "balanceOwnerPlayer": "Player UUID.",
-    "iconMaterial": "Icon Material",
-    "iconMaterialHint": "Item shown in the shop menu (e.g. chest, egg).",
-    "iconGlowing": "Icon Glowing",
+    "defaultShopHint": "Opened by /petshop with no name. Only one shop should have this on.",
+    "menuPosition": "Position in picker",
+    "menuPositionHint": "Lower numbers come first; dragging the list sets this too.",
+    "balanceType": "Money goes to",
+    "balanceTypeHint": "Where the money from a purchase ends up.",
+    "walletType": {
+      "None": "Nowhere (free)",
+      "Private": "Private (server)",
+      "Bank": "A Vault bank",
+      "Player": "A player"
+    },
+    "balanceOwner": "Balance owner",
+    "balanceOwnerBank": "The Vault bank the money is paid into.",
+    "balanceOwnerPlayer": "The UUID of the player who receives the money.",
+    "iconMaterial": "Icon",
+    "iconMaterialHint": "Item shown in the shop picker, by material name (chest, egg…).",
+    "iconGlowing": "Glowing icon",
     "pets": "Pets",
-    "searchPets": "Search pets…",
-    "searchPetsLabel": "Search pets in this shop",
-    "petCount": "{{shown}} of {{total}}",
-    "addPet": "+ Add pet",
+    "addPet": "Add pet",
     "promptPetId": "New pet id (letters, numbers, underscore — e.g. baby_wolf):",
     "invalidPetId": "Pet id may only contain letters, numbers, and underscores.",
     "duplicatePet": "A pet \"{{key}}\" already exists in this shop.",
     "noPets": "No pets in this shop yet.",
     "noPetMatch": "No pets match your search.",
     "removePet": "Remove {{name}}",
-    "petType": "Pet Type",
+    "petType": "Pet type",
     "petTypeHint": "A MyPet pet type, e.g. WOLF, OCELOT.",
     "price": "Price",
-    "startingExp": "Starting EXP",
-    "positionHint": "-1 = auto-fill.",
+    "startingExp": "Starting XP",
+    "menuSlot": "Menu slot",
+    "positionHint": "-1 lets the plugin pick the next free slot.",
     "skilltree": "Skilltree",
     "skilltreeHint": "Optional preset skilltree name.",
-    "description": "Description (one line each)",
+    "playerChooses": "Player chooses",
+    "description": "Lore (one line each)",
     "options": "Options (one per line)",
-    "optionsHint": "e.g. baby, or type-specific options."
+    "optionsHint": "e.g. baby, or type-specific options.",
+    "subtitle_one": "{{count}} shop · players open them with /petshop [name]",
+    "subtitle_other": "{{count}} shops · players open them with /petshop [name]",
+    "listHint": "Drag to reorder how shops appear in the shop picker.",
+    "resizeList": "Resize the shop list",
+    "shopMeta_one": "{{count}} pet · position {{position}}",
+    "shopMeta_other": "{{count}} pets · position {{position}}",
+    "defaultBadge": "Default",
+    "shopIntroDefault": "Default shop · opened by /petshop with no name",
+    "shopIntroNamed": "Opened by /petshop {{key}}",
+    "shopCard": "Shop",
+    "petsForSale": "Pets for sale",
+    "filterPets": "Filter",
+    "filterPetsLabel": "Filter pets in this shop",
+    "colPet": "Pet",
+    "colPrice": "Price",
+    "colStartsAt": "Starts at",
+    "colSkilltree": "Skilltree",
+    "colSlot": "Slot",
+    "colActions": "Actions",
+    "startsAtXp": "{{xp}} XP",
+    "slotAuto": "Auto",
+    "moreActions": "More actions for {{name}}",
+    "customText": "Custom name & lore",
+    "customTextHelp": "Optional MiniMessage shown in the shop slot.",
+    "editText": "Edit text…",
+    "hideText": "Hide text",
+    "deleteShopCard": "Delete this shop",
+    "preview": "In-game preview",
+    "previewHelp": "How /petshop {{key}} opens for a player: the pet-shop menu with this shop’s pets in order.",
+    "previewHelpDefault": "How /petshop opens for a player: the pet-shop menu with this shop’s pets in order.",
+    "previewNoMenu": "The pet-shop menu is not loaded, so there is nothing to draw.",
+    "previewHint": "Hover a slot for its in-game text. Click the signs to turn the page.",
+    "previewEmpty": "No pets for sale yet.",
+    "resizeRail": "Resize the preview",
+    "previewLang": "Text shown in English with your overrides applied.",
+    "picker": "Shop picker",
+    "pickerHelp": "What /petshop opens when a player may use more than one shop. Click a shop to edit it.",
+    "searchPets": "Search pets…",
+    "searchPetsLabel": "Search pets in this shop",
+    "petCount": "{{shown}} of {{total}}"
   },
   "petTypes": {
     "title": "Pet Types",
@@ -333,111 +609,200 @@
     "noMatch": "No types match.",
     "noTypes": "No pet types in this file.",
     "deleteTitle": "Delete this custom pet type",
-    "deleteButton": "🗑 Delete pet",
+    "deleteButton": "Delete pet",
     "confirmDelete": "Delete the custom pet \"{{name}}\"? This removes its entire pet-config section.",
     "confirmDeleteTitle": "Delete custom pet",
     "confirmDeleteConfirm": "Delete",
     "complexValue": "Complex value — edit via raw YAML.",
     "model": "Model",
     "modelHelp": "Render this pet with a custom 3D model from a model-provider plugin (ModelEngine, BetterModel, ItemsAdder, or MythicMobs) instead of its vanilla appearance. Leave the provider empty to keep the default look.",
-    "provider": "Provider",
     "modelId": "Model Id",
     "modelCollision": "<0>{{provider}}</0> model \"<1>{{id}}</1>\" is already used by the pet type \"<2>{{other}}</2>\". Each custom type needs a unique model — the plugin will otherwise skip one of them on load.",
-    "nameHeight": "Name Height",
+    "nameHeight": "Name height",
     "nameHeightHelp": "Vertical offset for the pet’s name tag above the model.",
-    "createCustom": "➕ Create custom pet",
+    "createCustom": "Create custom pet",
     "typeCount": "{{shown}} of {{total}} types",
+    "subtitle": "{{types}} types · {{custom}} custom · {{changed}} changed from saved",
+    "listLabel": "Pet type list",
+    "detailLabel": "Pet type settings",
+    "filterLabel": "Filter",
+    "filterAll": "All {{count}}",
+    "filterChanged": "Changed {{count}}",
+    "filterCustom": "Custom {{count}}",
+    "showingOf": "Showing {{shown}} of {{total}} · scroll for more",
+    "customBadge": "CUSTOM",
+    "changedFromSaved": "Changed from the saved file",
+    "changesBadge_one": "{{count}} change from saved",
+    "changesBadge_other": "{{count}} changes from saved",
+    "kindVanilla": "vanilla",
+    "kindCustom": "custom",
+    "revert": "Revert changes",
+    "confirmRevert": "Revert every change to \"{{name}}\" since the last save?",
+    "confirmRevertTitle": "Revert changes",
+    "confirmRevertConfirm": "Revert",
+    "resizeList": "Resize the type list",
+    "resizeRail": "Resize the preview",
+    "cards": {
+      "stats": "Stats",
+      "taming": "Taming & food",
+      "behaviour": "Behaviour",
+      "appearance": "Appearance",
+      "other": "Other settings",
+      "otherHelp": "Type-specific keys this editor has no label for yet, edited as they appear in the file."
+    },
+    "units": {
+      "hp": "hp",
+      "blocks": "blocks",
+      "seconds": "s"
+    },
+    "respawn": {
+      "label": "Respawn wait",
+      "help": "Added on top of <0>Settings › Respawn</0>; off adds nothing.",
+      "override": "Override",
+      "factor": "Extra seconds per level",
+      "factorHelp": "Multiplied by the pet's level and added to the respawn wait.",
+      "fixed": "Extra fixed seconds",
+      "fixedHelp": "Added to every respawn wait regardless of level."
+    },
+    "leashOther": "Other requirements",
+    "leashOtherPlaceholder": "Add flag:value…",
+    "customModel": "Custom model",
+    "vanillaLook": "Vanilla look",
+    "usedBy": {
+      "title": "Used by",
+      "shop": "{{shop}} · {{pet}} · {{price}}",
+      "skilltrees_one": "{{count}} skilltree allows {{name}}",
+      "skilltrees_other": "{{count}} skilltrees allow {{name}}",
+      "none": "Not sold in any shop and no skilltree allows it."
+    },
     "animations": "Animations",
-    "animationsHint": "— optional name overrides",
     "fields": {
+      "Host": {
+        "label": "Host",
+        "help": "Vanilla mob this custom pet is built on — it supplies the behaviour and hitbox."
+      },
       "HP": {
-        "label": "Health (HP)"
+        "label": "Health"
       },
       "Speed": {
-        "label": "Walk Speed"
+        "label": "Walk speed"
       },
       "OverrideFlySpeed": {
-        "label": "Override Fly Speed"
+        "label": "Override fly speed"
       },
       "FlySpeed": {
-        "label": "Fly Speed"
+        "label": "Fly speed"
       },
       "Food": {
-        "label": "Food (one item per line)",
-        "help": "Items that tame/feed this pet, e.g. bone."
+        "label": "Food",
+        "help": "Items that tame and feed this pet."
       },
       "LeashItem": {
-        "label": "Leash Item",
-        "help": "Item used to tame, e.g. lead."
+        "label": "Leash item",
+        "help": "Used to tame once the requirements are met."
       },
       "LeashRequirements": {
-        "label": "Leash Requirements",
-        "help": "Flags like Tamed, Baby, Owner — one per line."
+        "label": "Taming requirements",
+        "help": "All selected flags must be true before the pet can be tamed."
+      },
+      "Icon": {
+        "label": "Icon",
+        "help": "Item shown as this type's egg in the pet menu, roster, distance tracker and shops, in the same syntax as Leash Item — e.g. dragon_egg, or leather_horse_armor[item_model=\"modelengine:capybara/head\"] for a resource-pack model. Leave empty for the vanilla spawn egg; a custom creature then shows a glowing egg."
       },
       "GrowUpItem": {
-        "label": "Grow-Up Item",
-        "help": "Item that ages a baby up (baby-capable pets)."
+        "label": "Grow-up item",
+        "help": "Ages a baby pet to adult."
       },
       "CustomRespawnTimeFactor": {
-        "label": "Respawn Time Factor"
+        "label": "Extra respawn seconds per level"
       },
       "CustomRespawnTimeFixed": {
-        "label": "Respawn Time Fixed"
+        "label": "Extra fixed respawn seconds"
+      },
+      "CanFly": {
+        "label": "Can fly"
       },
       "ReleaseOnDeath": {
-        "label": "Release On Death"
+        "label": "Release on death"
       },
       "RemoveAfterRelease": {
-        "label": "Remove After Release"
+        "label": "Remove the mob after release"
       },
       "RetainEquipmentOnTame": {
-        "label": "Retain Equipment On Tame",
+        "label": "Keep equipment on tame",
         "help": "Keeps the armor and weapons a wild mob was wearing when it is tamed, as real pet equipment that drops on death and release. Off strips the gear and drops it where the mob stood. Equipment-capable pet types only."
       },
       "Model": {
         "label": "Model"
       },
       "AllowMetamorphosis": {
-        "label": "Allow Metamorphosis",
+        "label": "Allow metamorphosis",
         "help": "Lets a Tadpole pet mature into a Frog pet after vanilla's 20-minute timer. The pet keeps its name, level, XP and skill state, but permanently becomes a Frog — including losing Tadpole-only skilltrees. Off (the default) freezes the timer so the pet stays a Tadpole."
       },
       "Brain_Disabled": {
-        "label": "Disabled Brain AI (one per line)",
+        "label": "Disabled vanilla AI",
         "help": "Vanilla brain AI to switch off, e.g. activity:fight or behavior:SonicBoom. Clearing this restores vanilla AI — for Piglin Brutes, Piglins, Hoglins and Zoglins that means the pet will attack its owner. Takes effect the next time the pet spawns."
       },
       "TeleportDistance": {
-        "label": "Teleport Distance",
+        "label": "Teleport distance",
         "help": "How many blocks this pet type can fall behind its owner before it teleports to them. The plugin default is 32."
       },
       "EnabledWildAttackers": {
-        "label": "Enabled Wild Attackers (one per line)",
+        "label": "Enabled wild attackers",
         "help": "Vanilla mobs allowed to pick this pet type as a target on their own, by mob id (iron_golem, wolf, warden). Empty (the default) means no wild mob hunts this pet unprovoked; add * to allow every mob. A mob the pet hits, or a golem defending a villager the pet hurt, still fights back regardless."
       },
       "CanExplode": {
-        "label": "Can Explode",
+        "label": "Can explode",
         "help": "Lets a Sulfur Cube pet that has absorbed TNT detonate when ignited. Off (the default) cancels the explosion and clears the fuse, so a cube fed TNT cannot blow up next to its owner."
       },
       "AllowShearing": {
-        "label": "Allow Shearing",
+        "label": "Allow shearing",
         "help": "Lets players use shears on a Sulfur Cube pet to pop out its absorbed block. Vanilla shearing also kills the cube, so this is off by default — otherwise any passer-by could one-click somebody's pet to death."
       },
       "Skill_Backpack_OpenInWater": {
-        "label": "Backpack: Open In Water",
+        "label": "Backpack opens in water",
         "help": "Lets the owner open this pet's backpack while the pet is standing in water or lava. On by default for pets that swim — fish, squids, guardians, dolphins, axolotls, drowned, frogs, turtles — since blocking it in water blocks it everywhere they live. Off for land pets, whose owners get the \"is swimming\" refusal as before."
       },
       "CurseNearbyPlayers": {
-        "label": "Curse Nearby Players",
+        "label": "Curse nearby players",
         "help": "Lets an Elder Guardian pet keep vanilla's curse pulse: every minute it gives Mining Fatigue II for 5 minutes, plus the jumpscare and sound, to every survival player within 50 blocks — not just its owner. Off by default, since a pet parked in a base would otherwise grind everyone's mining to a halt."
+      },
+      "SwimSpeed": {
+        "label": "Swim Speed",
+        "help": "Replaces Walk Speed while the pet is in water. 0 uses Walk Speed everywhere."
+      },
+      "ProvokeOnHit": {
+        "label": "Provoke On Hit",
+        "help": "Makes a mob turn and fight this pet after the pet hits it, hostile and neutral mobs alike (wolves, bees and zombified piglins get angry too). Off by default: a pet's hits normally draw no aggro, so the mob keeps going after whatever it was already targeting. Players, other MyPet pets and tamed animals are never retargeted."
+      },
+      "AllowPeacefulSpawning": {
+        "label": "Allow Peaceful Spawning",
+        "help": "Lets a hostile pet be summoned and stay while its world is on Peaceful difficulty. Off (the default) refuses the summon with a message, and the pet comes back on its own once the difficulty changes. Works on Paper 1.21.8 to 26.1 and Paper 26.3; on Paper 26.2 and before 1.21.8 the server removes these mobs whatever MyPet asks, so the summon is still refused and the console logs a warning once."
       }
     },
     "animationsNote": "MyPet plays each of these by its default name (the label). Override one only if your model names it differently; leave blank to use the default. Walk/idle/run/jump are handled by the model plugin and are not configured here.",
-    "removeModel": "Remove model"
+    "removeModel": "Remove model",
+    "confirmRemoveModel": "Remove the model for \"{{name}}\"? Any animation overrides set for it are removed too.",
+    "confirmRemoveModelTitle": "Remove model",
+    "confirmRemoveModelConfirm": "Remove",
+    "preview": {
+      "title": "Preview",
+      "animation": "Animation",
+      "showsHost": "Shows the host mob, {{host}}",
+      "walk": "Walk",
+      "stand": "Stand",
+      "dragToTurn": "Drag to turn.",
+      "noModel": "No model for this species.",
+      "cannotDraw": "Could not draw this mob.",
+      "rendering": "Rendering model…",
+      "alt": "Model preview"
+    },
+    "provider": "Provider",
+    "animationsHint": "— optional name overrides"
   },
   "menuSection": {
     "notFound": "Section <0>{{sectionId}}</0> not found in <1>{{menuId}}</1>.",
     "removed": "Section <0>{{sectionId}}</0> is removed from this menu (written as <1>null</1>).",
-    "resetDefault": "Reset to default",
-    "removeSection": "Remove section",
     "confirmRemove": "Remove the \"{{sectionId}}\" section? This clears its slot on the canvas — reselect it via \"Reset to default\" if you change your mind.",
     "confirmRemoveTitle": "Remove section",
     "confirmRemoveConfirm": "Remove",
@@ -453,13 +818,38 @@
     "pitchRangeHelp": "Currently a pitch range — editing here replaces it with a fixed value.",
     "title": "Title",
     "lore": "Lore",
-    "sectionLabel": "Section:",
     "unknownType": "unknown type",
+    "validationIssues_one": "{{count}} validation issue",
+    "validationIssues_other": "{{count}} validation issues",
+    "slotHeading": "Slot {{slot}} · {{title}}",
+    "slotHeadingNoTitle": "Slot {{slot}}",
+    "sectionPosition": "Section <0>{{sectionId}}</0> · row {{row}}, column {{column}}",
+    "noSlot": "No slot selected",
+    "noSlotHint": "Click a slot in the grid to edit what it shows and does.",
+    "emptySlot": "This slot is empty. Drag a section onto it to fill it.",
+    "sectionSelect": "Section",
+    "sectionHelp": "The section decides what a click does; the item is only how it looks.",
+    "sectionOption": "{{sectionId}} — {{type}}",
+    "itemShown": "Item shown",
+    "position": "Position",
+    "fromKey": "from <0>{{key}}</0>",
+    "openInLanguages": "Open {{key}} in Languages",
+    "formatting": "Formatting",
+    "fmtBold": "B",
+    "fmtItalic": "I",
+    "fmtColor": "Colour",
+    "fmtColorPick": "Insert a colour tag",
+    "previewLabel": "In-game preview",
+    "lorePlaceholders": "Placeholders such as <pet_name> are filled in by the plugin.",
+    "noSound": "none",
+    "resetSlot": "Reset slot",
+    "clearSlot": "Clear slot",
+    "resetDefault": "Reset to default",
+    "removeSection": "Remove section",
+    "sectionLabel": "Section:",
     "tabRaw": "Raw",
     "tabPreview": "Preview",
-    "textViewLabel": "{{label}} view",
-    "validationIssues_one": "{{count}} validation issue",
-    "validationIssues_other": "{{count}} validation issues"
+    "textViewLabel": "{{label}} view"
   },
   "petWizard": {
     "titleAvenue": "Create custom pet — Choose avenue",
@@ -525,5 +915,13 @@
       "capybara": "Capybara",
       "chameleon": "Chameleon"
     }
+  },
+  "mobGallery": {
+    "title": "Mob renders",
+    "summary": "{{shown}} mobs · {{keyframed}} with Minecraft's own keyframes · point at one to animate it, drag to turn, click to keep it running",
+    "search": "Search a mob",
+    "searchLabel": "Search mobs",
+    "keepRunning": "Keep {{species}} running",
+    "stopKeepingRunning": "Stop keeping {{species}} running"
   }
 }
