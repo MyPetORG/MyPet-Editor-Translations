@@ -16,17 +16,47 @@
   "inspector": {
     "expand": "Expand inspector",
     "collapse": "Collapse inspector",
-    "requirementsHint": "Edges show the first Skilltree group; all requirements are editable here."
+    "resize": "Resize inspector",
+    "resizeHint": "Drag to resize, double-click to reset",
+    "requirementsHint": "Edges show the first Skilltree group; all requirements are editable here.",
+    "sectionHasErrors": "This section has validation errors",
+    "inherits": "Inherits",
+    "openParent": "Open {{name}}",
+    "speciesCanChoose_one": "{{count}} species can choose it",
+    "speciesCanChoose_other": "{{count}} species can choose it",
+    "anySpeciesCanChoose": "Any species can choose it",
+    "noSpeciesCanChoose": "No species can choose it",
+    "identity": "Identity",
+    "identitySummary": "ID, parent, weight",
+    "appearanceSummary": "in the pick menu",
+    "eligiblePets": "Eligible pets",
+    "eligibleAll": "Any species",
+    "eligibleNone": "None",
+    "eligibleCount_one": "{{count}} species",
+    "eligibleCount_other": "{{count}} species",
+    "unknownCount_one": "{{count}} unknown",
+    "unknownCount_other": "{{count}} unknown",
+    "none": "None",
+    "skillsSummary": "{{count}} · levels {{min}}–{{max}}",
+    "timeline": "Timeline"
   },
   "properties": {
     "id": "ID",
     "idPlaceholder": "Combat",
+    "idError": {
+      "empty": "The ID cannot be empty.",
+      "invalid": "Use only letters, digits, underscores and hyphens.",
+      "duplicate": "A skilltree with that ID already exists."
+    },
     "inheritance": "Inheritance",
     "inheritancePlaceholder": "Select parent skilltree...",
     "weight": "Weight",
     "weightPlaceholder": "15",
     "permission": "Permission",
-    "permissionPlaceholder": "mypet.skilltree.combat"
+    "permissionPlaceholder": "mypet.skilltree.combat",
+    "inheritsFrom": "Inherits from",
+    "noParent": "— none —",
+    "weightHelp": "Chance of being picked when a tree is assigned at random; 0 excludes it."
   },
   "appearance": {
     "name": "Name",
@@ -37,7 +67,12 @@
     "description": "Description",
     "descriptionPlaceholder": "A combat-focused skilltree...",
     "viewJson": "View JSON",
-    "jsonPreview": "Preview of the selected skilltree as JSON."
+    "jsonPreview": "Preview of the selected skilltree as JSON.",
+    "icon": "Icon",
+    "glowingIcon": "Glowing icon",
+    "edit": "Edit",
+    "preview": "Preview",
+    "descriptionView": "Description view"
   },
   "eligiblePets": {
     "title": "Eligible Pets",
@@ -105,7 +140,12 @@
     "everyLevelRange": "Every level ({{start}}-{{until}})",
     "everyNLevelsRange": "Every {{n}} levels ({{start}}-{{until}})",
     "everyLevelFrom": "Every level from {{start}}",
-    "everyNLevelsFromStart": "Every {{n}} levels from {{start}}"
+    "everyNLevelsFromStart": "Every {{n}} levels from {{start}}",
+    "upgradeCount_one": "{{count}} upgrade",
+    "upgradeCount_other": "{{count}} upgrades",
+    "lvLabel": "Lv {{level}}",
+    "stripLabel": "Upgrades at levels 1 to {{max}}",
+    "toggle": "Show or hide upgrades"
   },
   "levelModal": {
     "title": "Select Levels",
@@ -118,7 +158,7 @@
     "until": "Until level (optional)"
   },
   "toolbar": {
-    "newSkilltree": "+ New skilltree",
+    "newSkilltree": "New skilltree",
     "searchPlaceholder": "Search skilltrees…",
     "noMatches": "No matches",
     "undo": "Undo",
@@ -142,6 +182,7 @@
     "previewTitle": "Inventory preview",
     "requiresLevel": "Requires level {{level}}",
     "clickToApply": "Click to apply",
+    "currentlyActive": "Currently active",
     "switchHint": "Right-click to switch to another skilltree",
     "switchCost": "Costs the configured SwitchFee",
     "canSwitchTo": "Can switch to",
@@ -206,7 +247,10 @@
     "levelMax": "Lv up to {{max}}",
     "badgeRequirements": "+{{count}} req",
     "badgeDangling": "{{count}} dangling",
-    "badgeUnknownSpecies": "{{count}} unknown species"
+    "badgeUnknownSpecies": "{{count}} unknown species",
+    "badgeErrors_one": "{{count}} error",
+    "badgeErrors_other": "{{count}} errors",
+    "badgeErrorsHint": "This skilltree has validation errors. Select it and check the sections marked red in the Inspector."
   },
   "canvas": {
     "empty": "No skilltrees in this workspace yet.",
@@ -214,7 +258,14 @@
     "collapseGroup": "· Collapse",
     "deleteEdge_one": "Delete edge",
     "deleteEdge_other": "Delete {{count}} edges",
-    "inheritFrom": "Inherit {{target}} from {{source}}"
+    "inheritFrom": "Inherit {{target}} from {{source}}",
+    "legendInherits": "inherits from",
+    "legendRequires": "requires",
+    "legendAttention": "needs attention",
+    "hint": "Drag from a tree's edge handle onto another tree to set its parent or a requirement",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "fitView": "Fit to view"
   },
   "entry": {
     "petTypeRequired": "PetType is required",
@@ -229,6 +280,28 @@
     "replaceInheritance": "Replace inheritance (currently {{parent}})",
     "wouldCycle": "{{target}} already leads back to {{source}} through inheritance.",
     "dialogLabel": "Connect {{source}} and {{target}}"
+  },
+  "page": {
+    "treeCount_one": "{{count}} tree",
+    "treeCount_other": "{{count}} trees",
+    "familyCount_one": "{{count}} family",
+    "familyCount_other": "{{count}} families",
+    "viewLabel": "Canvas view",
+    "viewLineage": "Lineage",
+    "viewSpecies": "By species",
+    "newSkilltree": "New skilltree"
+  },
+  "list": {
+    "label": "Skilltree list",
+    "searchPlaceholder": "Search trees",
+    "searchLabel": "Search skilltrees",
+    "speciesFilterLabel": "Filter by species",
+    "speciesPrefix": "Species:",
+    "speciesAny": "any",
+    "inherits": "inherits {{parent}}",
+    "unknownSpecies": "Has an unknown species",
+    "empty": "No trees match",
+    "resize": "Resize tree list"
   },
   "defaults": {
     "card": {
