@@ -255,6 +255,15 @@
       "empty": "Everything is up to date.",
       "working": "Working..."
     },
+    "changelog": {
+      "open": "Skilltree changelog",
+      "title": "Default skilltree changelog",
+      "whatsNew": "What's new",
+      "older": "Older versions",
+      "set": "Set {{set}} · MyPet {{version}}",
+      "loading": "Loading the changelog...",
+      "unavailable": "Could not load the changelog. Try again later."
+    },
     "refused": {
       "licensed": "Default skilltrees are only available for licensed copies of MyPet.",
       "later": "The download was rate limited. Try again later.",
@@ -267,7 +276,11 @@
       "diff": "+{{added}} / -{{removed}} lines",
       "accept": "Accept",
       "acceptTree": "Accept the update for {{name}} ({{id}})",
-      "acceptAll": "Accept all"
+      "acceptAll": "Accept all",
+      "showChanges": "Show changes",
+      "showChangesOf": "Show the changes to {{name}}",
+      "level": "level {{level}}",
+      "before": "Before"
     },
     "edited": {
       "title": "Edited trees with a newer version",
