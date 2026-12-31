@@ -66,6 +66,8 @@
     "permissionPlaceholder": "テスト権限",
     "skilltree": "Skilltree",
     "noSkilltree": "スキルツリーなし",
+    "baseSkilltree": "Base Skilltree",
+    "baseSkilltreeHelp": "BaseSkilltree — like NoSkilltree, but a pet on another BaseSkilltree tree can also switch sideways to this one",
     "custom": "カスタム",
     "customKey": "カスタム キー",
     "customKeyPlaceholder": "カスタム名",
@@ -140,6 +142,9 @@
     "previewTitle": "インベントリのプレビュー",
     "requiresLevel": "レベル {{level}}が必要です",
     "clickToApply": "クリックして適用",
+    "switchHint": "Right-click to switch to another skilltree",
+    "switchCost": "Costs the configured SwitchFee",
+    "canSwitchTo": "Can switch to",
     "noneAvailable": "<red></red> <aqua>{{species}}</aqua> で利用可能なスキルツリーはありません。",
     "eligibleCount": "{{count}} eligible"
   },
