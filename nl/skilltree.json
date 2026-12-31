@@ -66,6 +66,8 @@
     "permissionPlaceholder": "Testmachtiging",
     "skilltree": "Skilltree",
     "noSkilltree": "Geen vaardigheidsboom",
+    "baseSkilltree": "Base Skilltree",
+    "baseSkilltreeHelp": "BaseSkilltree — like NoSkilltree, but a pet on another BaseSkilltree tree can also switch sideways to this one",
     "custom": "Aangepaste",
     "customKey": "Aangepaste sleutel",
     "customKeyPlaceholder": "Klantnaam",
@@ -140,6 +142,9 @@
     "previewTitle": "Voorraad voorbeeld",
     "requiresLevel": "Vereist niveau {{level}}",
     "clickToApply": "Klik om toe te passen",
+    "switchHint": "Right-click to switch to another skilltree",
+    "switchCost": "Costs the configured SwitchFee",
+    "canSwitchTo": "Can switch to",
     "noneAvailable": "Er zijn <red>geen</red> vaardigheidsbomen beschikbaar voor <aqua>{{species}}</aqua>.",
     "eligibleCount": "{{count}} in aanmerking"
   },
