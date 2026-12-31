@@ -66,6 +66,8 @@
     "permissionPlaceholder": "测试权限",
     "skilltree": "技能树",
     "noSkilltree": "无技能树",
+    "baseSkilltree": "Base Skilltree",
+    "baseSkilltreeHelp": "BaseSkilltree — like NoSkilltree, but a pet on another BaseSkilltree tree can also switch sideways to this one",
     "custom": "自定义",
     "customKey": "自定义密钥",
     "customKeyPlaceholder": "自定义名字",
@@ -140,6 +142,9 @@
     "previewTitle": "库存预览",
     "requiresLevel": "Requires level {{level}}",
     "clickToApply": "点击应用",
+    "switchHint": "Right-click to switch to another skilltree",
+    "switchCost": "Costs the configured SwitchFee",
+    "canSwitchTo": "Can switch to",
     "noneAvailable": "There are <red>no</red> skilltrees available for <aqua>{{species}}</aqua>.",
     "eligibleCount": "{{count}} eligible"
   },
