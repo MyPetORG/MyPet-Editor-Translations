@@ -203,6 +203,7 @@
     "formattingOnly": "仅格式化(无值更改)",
     "stAdded": "{{count}} added",
     "stRemoved": "{{count}} removed",
+    "serverChanged": "Changed on the server since you started editing: {{files}}. Applying will overwrite those changes.",
     "stModified": "{{count}} modified",
     "stBroken": "{{count}} broken file(s) changed",
     "noNetChange": "无净变化",
@@ -223,8 +224,18 @@
   },
   "sessionClosed": {
     "title": "会话已关闭",
+    "ended": "The web editor session has ended (closed in-game, or timed out).",
     "body": "Web 编辑器会话已经结束 (游戏内关闭或超时)。 无法再保存更改——再次运行 <0>/mypet editor</0> 以开始新的会话。",
     "viewReadOnly": "查看只读"
+  },
+  "continueSession": {
+    "label": "Continue with a new link",
+    "help": "Run <0>/mypet editor</0> in-game and paste the new link here. Your unsaved changes are kept. If it says a session is already active, run <1>/mypet editor close</1> first.",
+    "submit": "Continue",
+    "connecting": "Connecting…",
+    "invalidLink": "That doesn’t look like a /mypet editor link.",
+    "failed": "Couldn’t open that link. Run /mypet editor again and paste the newest link.",
+    "linkExpired": "That link’s session has already ended. Run /mypet editor again and paste the newest link."
   },
   "changelog": {
     "title": "What's new in the editor",
