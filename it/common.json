@@ -203,6 +203,7 @@
     "formattingOnly": "Solo formattazione (nessun cambiamento di valore)",
     "stAdded": "{{count}} aggiunto",
     "stRemoved": "{{count}} rimosso",
+    "serverChanged": "Changed on the server since you started editing: {{files}}. Applying will overwrite those changes.",
     "stModified": "{{count}} modificato",
     "stBroken": "{{count}} file interrotti cambiati",
     "noNetChange": "nessun cambiamento netto",
@@ -223,8 +224,18 @@
   },
   "sessionClosed": {
     "title": "Sessione chiusa",
+    "ended": "The web editor session has ended (closed in-game, or timed out).",
     "body": "La sessione di web editor è terminata (chiusa in gioco, o scaduta). Le modifiche non possono più essere salvate: esegui di nuovo <0>/mypet editor</0> per avviare una nuova sessione.",
     "viewReadOnly": "Visualizza sola lettura"
+  },
+  "continueSession": {
+    "label": "Continue with a new link",
+    "help": "Run <0>/mypet editor</0> in-game and paste the new link here. Your unsaved changes are kept. If it says a session is already active, run <1>/mypet editor close</1> first.",
+    "submit": "Continue",
+    "connecting": "Connecting…",
+    "invalidLink": "That doesn’t look like a /mypet editor link.",
+    "failed": "Couldn’t open that link. Run /mypet editor again and paste the newest link.",
+    "linkExpired": "That link’s session has already ended. Run /mypet editor again and paste the newest link."
   },
   "changelog": {
     "title": "What's new in the editor",
