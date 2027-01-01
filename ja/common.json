@@ -203,6 +203,7 @@
     "formattingOnly": "書式設定のみ (値の変更はありません)",
     "stAdded": "{{count}} が追加されました",
     "stRemoved": "{{count}} を削除しました",
+    "serverChanged": "Changed on the server since you started editing: {{files}}. Applying will overwrite those changes.",
     "stModified": "{{count}} が変更されました",
     "stBroken": "{{count}} 壊れたファイルが変更されました",
     "noNetChange": "ネット変更なし",
@@ -223,8 +224,18 @@
   },
   "sessionClosed": {
     "title": "セッションが終了しました",
+    "ended": "The web editor session has ended (closed in-game, or timed out).",
     "body": "Webエディタセッションは終了しました(ゲーム内、またはタイムアウトしました)。 変更を保存できません — 再び<0>/mypet editor</0>を実行して新しいセッションを開始します。",
     "viewReadOnly": "読み取り専用を表示"
+  },
+  "continueSession": {
+    "label": "Continue with a new link",
+    "help": "Run <0>/mypet editor</0> in-game and paste the new link here. Your unsaved changes are kept. If it says a session is already active, run <1>/mypet editor close</1> first.",
+    "submit": "Continue",
+    "connecting": "Connecting…",
+    "invalidLink": "That doesn’t look like a /mypet editor link.",
+    "failed": "Couldn’t open that link. Run /mypet editor again and paste the newest link.",
+    "linkExpired": "That link’s session has already ended. Run /mypet editor again and paste the newest link."
   },
   "changelog": {
     "title": "What's new in the editor",
