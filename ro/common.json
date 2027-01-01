@@ -203,6 +203,7 @@
     "formattingOnly": "Doar formatare (fără schimbare de valoare)",
     "stAdded": "{{count}} adăugat",
     "stRemoved": "{{count}} eliminat",
+    "serverChanged": "Changed on the server since you started editing: {{files}}. Applying will overwrite those changes.",
     "stModified": "{{count}} modificat",
     "stBroken": "{{count}} fișier(e) stricat(e) modificat",
     "noNetChange": "nicio modificare netă",
@@ -223,8 +224,18 @@
   },
   "sessionClosed": {
     "title": "Sesiune închisă",
+    "ended": "The web editor session has ended (closed in-game, or timed out).",
     "body": "Sesiunea editorului de web s-a încheiat (s-a închis în joc, sau a expirat). Modificările nu mai pot fi salvate - rulați <0>/mypet editor din nou pentru a începe o nouă sesiune.",
     "viewReadOnly": "Vizualizare numai în citire"
+  },
+  "continueSession": {
+    "label": "Continue with a new link",
+    "help": "Run <0>/mypet editor</0> in-game and paste the new link here. Your unsaved changes are kept. If it says a session is already active, run <1>/mypet editor close</1> first.",
+    "submit": "Continue",
+    "connecting": "Connecting…",
+    "invalidLink": "That doesn’t look like a /mypet editor link.",
+    "failed": "Couldn’t open that link. Run /mypet editor again and paste the newest link.",
+    "linkExpired": "That link’s session has already ended. Run /mypet editor again and paste the newest link."
   },
   "changelog": {
     "title": "What's new in the editor",
