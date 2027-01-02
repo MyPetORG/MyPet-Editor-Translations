@@ -56,7 +56,9 @@
       "duplicateId": "Taitopuu tällä ID:llä on jo olemassa.",
       "loadDefaultsFailed": "Oletusesimerkkien lataaminen epäonnistui",
       "jsonCopied": "JSON kopioitu leikepöydälle",
-      "jsonCopyFailed": "JSONin kopiointi epäonnistui"
+      "jsonCopyFailed": "JSONin kopiointi epäonnistui",
+      "copied": "Copied to clipboard.",
+      "copyFailed": "Could not copy to the clipboard."
     },
     "viewSource": "Näytä lähde"
   },
@@ -116,13 +118,34 @@
       "locale": "Lokaatio",
       "hooks": "Koukut",
       "menus": "Menus"
-    }
+    },
+    "resize": "Resize sidebar",
+    "languageListFailed": "Couldn't load the default language list from GitHub — showing server languages only."
   },
   "session": {
     "noWorkspace": "Työtilaa ei ole ladattu",
     "expiringSoon": "Istunto päättyy pian",
     "demoData": "Esimerkki dataa · muutoksia ei tallenneta",
-    "rejected": "Palvelin hylkäsi muutokset."
+    "rejected": "Palvelin hylkäsi muutokset.",
+    "errors": {
+      "uploadRejected": "The server rejected the model upload.",
+      "closedBeforeUpload": "The editor session closed before the upload was confirmed.",
+      "closedBeforeChange": "The editor session closed before the changes were confirmed.",
+      "supersededChange": "Superseded by a newer change request.",
+      "changeTimeout": "The server did not confirm the changes in time.",
+      "sendChangeFailed": "Failed to send the change request.",
+      "supersededUpload": "Superseded by a newer upload.",
+      "uploadTimeout": "The server did not confirm the upload in time.",
+      "sendUploadFailed": "Failed to send the upload request.",
+      "noActiveSession": "No active editor session — cannot upload a model."
+    },
+    "status": {
+      "disconnected": "Offline",
+      "connecting": "Connecting…",
+      "awaiting-trust": "Awaiting trust",
+      "connected": "Live"
+    },
+    "demoMode": "Demo mode"
   },
   "editors": {
     "config": {
@@ -180,15 +203,51 @@
     "formattingOnly": "Alustetaan vain (ei arvonmuutoksia)",
     "stAdded": "{{count}} lisätty",
     "stRemoved": "{{count}} poistettu",
+    "serverChanged": "Changed on the server since you started editing: {{files}}. Applying will overwrite those changes.",
     "stModified": "{{count}} muokattu",
     "stBroken": "{{count}} rikkinäiset tiedosto(t) muutettu",
     "noNetChange": "ei nettomuutosta",
     "localeSummary": "{{keys}} key(s) across {{langs}} language(s)",
-    "applyFailed": "Muutosten käyttöönotto epäonnistui"
+    "applyFailed": "Muutosten käyttöönotto epäonnistui",
+    "defaultsNotKept": "Your changes were saved, but the server kept its previous record of which default skilltrees are installed. See the server console for details.",
+    "files": {
+      "config": "Main Config (config.yml)",
+      "petConfig": "Pet Types (pet-config.yml)",
+      "expConfig": "Mob XP (exp-config.yml)",
+      "petShops": "Pet Shops (pet-shops.yml)",
+      "skilltrees": "Taidot",
+      "locale": "Lokaatio"
+    },
+    "defaultsRecord": "Default skilltree record",
+    "defaultsRecordTag_one": "updated ({{count}} entry)",
+    "defaultsRecordTag_other": "updated ({{count}} entries)"
   },
   "sessionClosed": {
     "title": "Istunto suljettu",
+    "ended": "The web editor session has ended (closed in-game, or timed out).",
     "body": "Web-editor-istunto on päättynyt (suljettu pelin aikana tai ajastettu). Muutoksia ei voida enää tallentaa — suorita <0>/mypet editor</0> uudelleen aloittaaksesi uuden istunnon.",
     "viewReadOnly": "Näytä vain-luku"
+  },
+  "continueSession": {
+    "label": "Continue with a new link",
+    "help": "Run <0>/mypet editor</0> in-game and paste the new link here. Your unsaved changes are kept. If it says a session is already active, run <1>/mypet editor close</1> first.",
+    "submit": "Continue",
+    "connecting": "Connecting…",
+    "invalidLink": "That doesn’t look like a /mypet editor link.",
+    "failed": "Couldn’t open that link. Run /mypet editor again and paste the newest link.",
+    "linkExpired": "That link’s session has already ended. Run /mypet editor again and paste the newest link."
+  },
+  "changelog": {
+    "title": "What's new in the editor",
+    "empty": "No changes to show yet.",
+    "release": "{{version}} · {{date}}",
+    "upcoming": "Upcoming · in this alpha, not released yet",
+    "showOlder_one": "Show {{count}} older release",
+    "showOlder_other": "Show {{count}} older releases",
+    "openTooltip": "What's new in the editor"
+  },
+  "field": {
+    "noneSelected": "— none —",
+    "current": "{{value}} (current)"
   }
 }

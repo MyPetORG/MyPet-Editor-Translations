@@ -56,7 +56,9 @@
       "duplicateId": "A skilltree with that ID already exists.",
       "loadDefaultsFailed": "Failed to load default examples",
       "jsonCopied": "JSON copied to clipboard",
-      "jsonCopyFailed": "Failed to copy JSON"
+      "jsonCopyFailed": "Failed to copy JSON",
+      "copied": "Copied to clipboard.",
+      "copyFailed": "Could not copy to the clipboard."
     },
     "viewSource": "View source"
   },
@@ -116,13 +118,34 @@
       "locale": "Locale",
       "hooks": "Hooks",
       "menus": "Menus"
-    }
+    },
+    "resize": "Resize sidebar",
+    "languageListFailed": "Couldn't load the default language list from GitHub — showing server languages only."
   },
   "session": {
     "noWorkspace": "No workspace loaded",
     "expiringSoon": "Session expiring soon",
     "demoData": "Example data · changes won’t be saved",
-    "rejected": "The server rejected the changes."
+    "rejected": "The server rejected the changes.",
+    "errors": {
+      "uploadRejected": "The server rejected the model upload.",
+      "closedBeforeUpload": "The editor session closed before the upload was confirmed.",
+      "closedBeforeChange": "The editor session closed before the changes were confirmed.",
+      "supersededChange": "Superseded by a newer change request.",
+      "changeTimeout": "The server did not confirm the changes in time.",
+      "sendChangeFailed": "Failed to send the change request.",
+      "supersededUpload": "Superseded by a newer upload.",
+      "uploadTimeout": "The server did not confirm the upload in time.",
+      "sendUploadFailed": "Failed to send the upload request.",
+      "noActiveSession": "No active editor session — cannot upload a model."
+    },
+    "status": {
+      "disconnected": "Offline",
+      "connecting": "Connecting…",
+      "awaiting-trust": "Awaiting trust",
+      "connected": "Live"
+    },
+    "demoMode": "Demo mode"
   },
   "editors": {
     "config": {
@@ -180,15 +203,51 @@
     "formattingOnly": "Formatting only (no value changes)",
     "stAdded": "{{count}} added",
     "stRemoved": "{{count}} removed",
+    "serverChanged": "Changed on the server since you started editing: {{files}}. Applying will overwrite those changes.",
     "stModified": "{{count}} modified",
     "stBroken": "{{count}} broken file(s) changed",
     "noNetChange": "no net change",
     "localeSummary": "{{keys}} key(s) across {{langs}} language(s)",
-    "applyFailed": "Failed to apply changes"
+    "applyFailed": "Failed to apply changes",
+    "defaultsNotKept": "Your changes were saved, but the server kept its previous record of which default skilltrees are installed. See the server console for details.",
+    "files": {
+      "config": "Main Config (config.yml)",
+      "petConfig": "Pet Types (pet-config.yml)",
+      "expConfig": "Mob XP (exp-config.yml)",
+      "petShops": "Pet Shops (pet-shops.yml)",
+      "skilltrees": "Skilltrees",
+      "locale": "Locale"
+    },
+    "defaultsRecord": "Default skilltree record",
+    "defaultsRecordTag_one": "updated ({{count}} entry)",
+    "defaultsRecordTag_other": "updated ({{count}} entries)"
   },
   "sessionClosed": {
     "title": "Session closed",
+    "ended": "The web editor session has ended (closed in-game, or timed out).",
     "body": "The web editor session has ended (closed in-game, or timed out). Changes can no longer be saved — run <0>/mypet editor</0> again to start a new session.",
     "viewReadOnly": "View read-only"
+  },
+  "continueSession": {
+    "label": "Continue with a new link",
+    "help": "Run <0>/mypet editor</0> in-game and paste the new link here. Your unsaved changes are kept. If it says a session is already active, run <1>/mypet editor close</1> first.",
+    "submit": "Continue",
+    "connecting": "Connecting…",
+    "invalidLink": "That doesn’t look like a /mypet editor link.",
+    "failed": "Couldn’t open that link. Run /mypet editor again and paste the newest link.",
+    "linkExpired": "That link’s session has already ended. Run /mypet editor again and paste the newest link."
+  },
+  "changelog": {
+    "title": "What's new in the editor",
+    "empty": "No changes to show yet.",
+    "release": "{{version}} · {{date}}",
+    "upcoming": "Upcoming · in this alpha, not released yet",
+    "showOlder_one": "Show {{count}} older release",
+    "showOlder_other": "Show {{count}} older releases",
+    "openTooltip": "What's new in the editor"
+  },
+  "field": {
+    "noneSelected": "— none —",
+    "current": "{{value}} (current)"
   }
 }

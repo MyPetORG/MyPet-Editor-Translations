@@ -56,7 +56,9 @@
       "duplicateId": "Дерево навыков с таким ID уже существует.",
       "loadDefaultsFailed": "Не удалось загрузить примеры по умолчанию",
       "jsonCopied": "JSON скопирован в буфер обмена",
-      "jsonCopyFailed": "Не удалось скопировать JSON"
+      "jsonCopyFailed": "Не удалось скопировать JSON",
+      "copied": "Copied to clipboard.",
+      "copyFailed": "Could not copy to the clipboard."
     },
     "viewSource": "Источник"
   },
@@ -116,13 +118,34 @@
       "locale": "Язык",
       "hooks": "Хуки",
       "menus": "Menus"
-    }
+    },
+    "resize": "Resize sidebar",
+    "languageListFailed": "Couldn't load the default language list from GitHub — showing server languages only."
   },
   "session": {
     "noWorkspace": "Рабочая область не загружена",
     "expiringSoon": "Сессия истекает в ближайшее время",
     "demoData": "Примеры данных · изменения не будут сохранены",
-    "rejected": "Сервер отклонил изменения."
+    "rejected": "Сервер отклонил изменения.",
+    "errors": {
+      "uploadRejected": "The server rejected the model upload.",
+      "closedBeforeUpload": "The editor session closed before the upload was confirmed.",
+      "closedBeforeChange": "The editor session closed before the changes were confirmed.",
+      "supersededChange": "Superseded by a newer change request.",
+      "changeTimeout": "The server did not confirm the changes in time.",
+      "sendChangeFailed": "Failed to send the change request.",
+      "supersededUpload": "Superseded by a newer upload.",
+      "uploadTimeout": "The server did not confirm the upload in time.",
+      "sendUploadFailed": "Failed to send the upload request.",
+      "noActiveSession": "No active editor session — cannot upload a model."
+    },
+    "status": {
+      "disconnected": "Offline",
+      "connecting": "Connecting…",
+      "awaiting-trust": "Awaiting trust",
+      "connected": "Live"
+    },
+    "demoMode": "Demo mode"
   },
   "editors": {
     "config": {
@@ -180,15 +203,51 @@
     "formattingOnly": "Форматирование только (значение не изменено)",
     "stAdded": "{{count}} добавлен",
     "stRemoved": "{{count}} удален",
+    "serverChanged": "Changed on the server since you started editing: {{files}}. Applying will overwrite those changes.",
     "stModified": "{{count}} изменен",
     "stBroken": "{{count}} повреждённый(е) файл(ы) изменен",
     "noNetChange": "нет изменения сети",
     "localeSummary": "{{keys}} ключ(ы) по {{langs}} языку(ам)",
-    "applyFailed": "Не удалось применить изменения"
+    "applyFailed": "Не удалось применить изменения",
+    "defaultsNotKept": "Your changes were saved, but the server kept its previous record of which default skilltrees are installed. See the server console for details.",
+    "files": {
+      "config": "Main Config (config.yml)",
+      "petConfig": "Pet Types (pet-config.yml)",
+      "expConfig": "Mob XP (exp-config.yml)",
+      "petShops": "Pet Shops (pet-shops.yml)",
+      "skilltrees": "Дерево навыков",
+      "locale": "Язык"
+    },
+    "defaultsRecord": "Default skilltree record",
+    "defaultsRecordTag_one": "updated ({{count}} entry)",
+    "defaultsRecordTag_other": "updated ({{count}} entries)"
   },
   "sessionClosed": {
     "title": "Сеанс закрыт",
+    "ended": "The web editor session has ended (closed in-game, or timed out).",
     "body": "Сессия веб-редактора закончилась (закрыта в игре или истекла). Изменения больше не могут быть сохранены — запустите <0>/mypet editor</0> снова, чтобы начать новую сессию.",
     "viewReadOnly": "Просмотр только для чтения"
+  },
+  "continueSession": {
+    "label": "Continue with a new link",
+    "help": "Run <0>/mypet editor</0> in-game and paste the new link here. Your unsaved changes are kept. If it says a session is already active, run <1>/mypet editor close</1> first.",
+    "submit": "Continue",
+    "connecting": "Connecting…",
+    "invalidLink": "That doesn’t look like a /mypet editor link.",
+    "failed": "Couldn’t open that link. Run /mypet editor again and paste the newest link.",
+    "linkExpired": "That link’s session has already ended. Run /mypet editor again and paste the newest link."
+  },
+  "changelog": {
+    "title": "What's new in the editor",
+    "empty": "No changes to show yet.",
+    "release": "{{version}} · {{date}}",
+    "upcoming": "Upcoming · in this alpha, not released yet",
+    "showOlder_one": "Show {{count}} older release",
+    "showOlder_other": "Show {{count}} older releases",
+    "openTooltip": "What's new in the editor"
+  },
+  "field": {
+    "noneSelected": "— none —",
+    "current": "{{value}} (current)"
   }
 }

@@ -66,6 +66,8 @@
     "permissionPlaceholder": "TestPermission",
     "skilltree": "Skilltree",
     "noSkilltree": "No Skilltree",
+    "baseSkilltree": "Base Skilltree",
+    "baseSkilltreeHelp": "BaseSkilltree — like NoSkilltree, but a pet on another BaseSkilltree tree can also switch sideways to this one",
     "custom": "Custom",
     "customKey": "Custom Key",
     "customKeyPlaceholder": "CustomName",
@@ -140,6 +142,9 @@
     "previewTitle": "Inventory preview",
     "requiresLevel": "Requires level {{level}}",
     "clickToApply": "Click to apply",
+    "switchHint": "Right-click to switch to another skilltree",
+    "switchCost": "Costs the configured SwitchFee",
+    "canSwitchTo": "Can switch to",
     "noneAvailable": "There are <red>no</red> skilltrees available for <aqua>{{species}}</aqua>.",
     "eligibleCount": "{{count}} eligible"
   },
@@ -173,11 +178,18 @@
     "every": "every",
     "from": "from",
     "until": "until",
-    "keyPreview": "→ key: \"{{key}}\""
+    "keyPreview": "→ key: \"{{key}}\"",
+    "petSpecsAtLevel": "Pet specs @ Lv {{level}}",
+    "unlocksAtLevel": "— unlocks Lv {{level}}",
+    "inheritedReadOnly": "Inherited (read-only)",
+    "editCell": "Edit {{skill}} @ {{level}}",
+    "addCell": "Add {{skill}} @ {{level}}"
   },
   "generatedSkill": {
     "itemPlaceholder": "minecraft:diamond or base64:… (from /petadmin info item)",
-    "addRow": "+ Add"
+    "addRow": "+ Add",
+    "valueTrue": "true",
+    "valueFalse": "false"
   },
   "node": {
     "namePlaceholder": "Name",
@@ -191,11 +203,18 @@
     "speciesCount_other": "{{count}} species",
     "levelRange": "Lv {{min}}-{{max}}",
     "levelMin": "Lv {{min}}+",
-    "levelMax": "Lv up to {{max}}"
+    "levelMax": "Lv up to {{max}}",
+    "badgeRequirements": "+{{count}} req",
+    "badgeDangling": "{{count}} dangling",
+    "badgeUnknownSpecies": "{{count}} unknown species"
   },
   "canvas": {
     "empty": "No skilltrees in this workspace yet.",
-    "layingOut": "Laying out canvas…"
+    "layingOut": "Laying out canvas…",
+    "collapseGroup": "· Collapse",
+    "deleteEdge_one": "Delete edge",
+    "deleteEdge_other": "Delete {{count}} edges",
+    "inheritFrom": "Inherit {{target}} from {{source}}"
   },
   "entry": {
     "petTypeRequired": "PetType is required",
@@ -203,5 +222,108 @@
     "minMaxNumbers": "Min and Max must be numbers",
     "valuesNonNegative": "Values must be ≥ 0",
     "maxGteMin": "Max must be ≥ Min"
+  },
+  "connect": {
+    "require": "Require {{target}} → {{source}}",
+    "inherit": "Inherit {{target}} from {{source}}",
+    "replaceInheritance": "Replace inheritance (currently {{parent}})",
+    "wouldCycle": "{{target}} already leads back to {{source}} through inheritance.",
+    "dialogLabel": "Connect {{source}} and {{target}}"
+  },
+  "defaults": {
+    "card": {
+      "title": "Default skilltree updates",
+      "description": "Newer versions of the default skilltrees are available.",
+      "review": "Review updates",
+      "unavailable": "Could not check for default skilltree updates. Everything else works as usual.",
+      "stock_one": "{{count}} unchanged tree has a newer version",
+      "stock_other": "{{count}} unchanged trees have a newer version",
+      "edited_one": "{{count}} edited tree has a newer version",
+      "edited_other": "{{count}} edited trees have a newer version",
+      "editedMaybe_one": "{{count}} edited tree may have updates",
+      "editedMaybe_other": "{{count}} edited trees may have updates",
+      "added_one": "{{count}} new default tree",
+      "added_other": "{{count}} new default trees",
+      "retired_one": "{{count}} retired default tree",
+      "retired_other": "{{count}} retired default trees"
+    },
+    "panel": {
+      "title": "Default skilltree updates",
+      "subtitle": "Accepted changes show up in Review & save before anything is applied to the server.",
+      "close": "Close",
+      "loading": "Downloading the default skilltrees...",
+      "empty": "Everything is up to date.",
+      "working": "Working..."
+    },
+    "changelog": {
+      "open": "Skilltree changelog",
+      "title": "Default skilltree changelog",
+      "whatsNew": "What's new",
+      "older": "Older versions",
+      "set": "Set {{set}} · MyPet {{version}}",
+      "loading": "Loading the changelog...",
+      "unavailable": "Could not load the changelog. Try again later."
+    },
+    "refused": {
+      "licensed": "Default skilltrees are only available for licensed copies of MyPet.",
+      "later": "The download was rate limited. Try again later.",
+      "failed": "Could not download the default skilltrees."
+    },
+    "stock": {
+      "title": "Unchanged trees with a newer version",
+      "description": "You have not edited these. Accepting replaces them with the new version.",
+      "versions": "Set {{from}} to set {{to}}",
+      "diff": "+{{added}} / -{{removed}} lines",
+      "accept": "Accept",
+      "acceptTree": "Accept the update for {{name}} ({{id}})",
+      "acceptAll": "Accept all",
+      "showChanges": "Show changes",
+      "showChangesOf": "Show the changes to {{name}}",
+      "level": "level {{level}}",
+      "before": "Before"
+    },
+    "edited": {
+      "title": "Edited trees with a newer version",
+      "description": "Your changes are kept. Pick which of the new default changes to take.",
+      "baseLabel": "Base version",
+      "baseSelect": "Switch the base version of {{name}}",
+      "recorded": "recorded: set {{set}}",
+      "guess": "best match: set {{set}}",
+      "chosen": "chosen: set {{set}}",
+      "setOption": "Set {{set}}",
+      "noChanges": "Nothing in the new version needs merging. Accepting only records that this tree is based on set {{set}}.",
+      "conflictsLeft_one": "{{count}} conflict left to resolve",
+      "conflictsLeft_other": "{{count}} conflicts left to resolve",
+      "takenCount": "{{taken}} of {{total}} new changes will be taken",
+      "changedNotice": "This tree changed while the review was open. Check the choices again before accepting.",
+      "accept": "Accept merged tree",
+      "acceptTree": "Accept the merged tree for {{name}} ({{id}})",
+      "heading": "{{name}} · {{id}} · {{file}}"
+    },
+    "merge": {
+      "take": "Take this change",
+      "conflict": "Conflict",
+      "mine": "Keep mine",
+      "theirs": "Take new",
+      "both": "Keep both (mine, then new)",
+      "yours": "Yours",
+      "new": "New default",
+      "unset": "(not set)",
+      "noLines": "(no lines)",
+      "listAt": "{{path}}, line {{line}}"
+    },
+    "added": {
+      "title": "New default trees",
+      "description": "Tick the trees you want to add to your server.",
+      "select": "Add {{id}}",
+      "add": "Add selected"
+    },
+    "retired": {
+      "title": "Retired default trees",
+      "description": "These trees are no longer part of the defaults and you have not edited them.",
+      "select": "Remove {{name}}",
+      "warning": "Pets that use a removed skilltree lose it the next time the server reloads.",
+      "remove": "Remove selected"
+    }
   }
 }
